@@ -8,6 +8,8 @@ dependencies = [
     "swissparlpy",
     "typer",
     "tqdm",
+    "torch>=2.14.1",
+    "numpy>=2.2.6",
 ]
 
 [dependency-groups]

@@ -12,6 +12,22 @@ START_YEAR = 2000
 END_YEAR = 2001  # Exclusive
 
 
+def save_party_history(
+    client: SwissParlClient,
+    folder: Path,
+    language: str = "DE",
+) -> Path:
+    """Download party membership history, including joining/leaving dates."""
+    folder.mkdir(parents=True, exist_ok=True)
+    filename = folder / f"member_party_history_{language.lower()}.parquet"
+    history = client.get_data("MemberPartyHistory", Language=language)
+    rows = list(tqdm(history, desc="Party membership history", unit="row"))
+    df = pl.DataFrame(rows)
+    df.write_parquet(filename)
+    typer.echo(f"Saved {df.height} party history records to {filename}")
+    return filename
+
+
 def save_businesses(
     client: SwissParlClient,
     folder: Path,
@@ -122,6 +138,16 @@ def download(
     combined_file = folder / "all_transcripts.parquet"
     transcripts.write_parquet(combined_file)
     typer.echo(f"Combined data saved to {combined_file}")
+
+
+@app.command()
+def party_history(
+    language: str = typer.Option("DE", help="Party history language, e.g. DE, FR, IT."),
+    folder: Path = typer.Option(FOLDER, help="Directory to save party history data."),
+) -> None:
+    """Download MemberPartyHistory records for speaker-to-party labeling."""
+    client = SwissParlClient(backend="odata")
+    save_party_history(client, folder, language.upper())
 
 
 @app.command()
