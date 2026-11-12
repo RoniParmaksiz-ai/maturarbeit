@@ -16,15 +16,29 @@ def save_party_history(
     client: SwissParlClient,
     folder: Path,
     language: str = "DE",
+    start_year: int = START_YEAR,
+    end_year: int = 2026,
 ) -> Path:
-    """Download party membership history, including joining/leaving dates."""
+    """Download party history overlapping the requested year range for transcript speakers."""
     folder.mkdir(parents=True, exist_ok=True)
-    filename = folder / f"member_party_history_{language.lower()}.parquet"
+    filename = folder / f"member_party_history_{start_year}_{end_year - 1}_{language.lower()}.parquet"
+    transcript_people = (
+        pl.scan_parquet(folder / "transcripts_*.parquet")
+        .select("PersonNumber")
+        .filter(pl.col("PersonNumber").is_not_null())
+        .unique()
+        .collect()
+    )
+    person_numbers = transcript_people.get_column("PersonNumber").to_list()
     history = client.get_data("MemberPartyHistory", Language=language)
     rows = list(tqdm(history, desc="Party membership history", unit="row"))
-    df = pl.DataFrame(rows)
+    df = pl.DataFrame(rows).filter(
+        pl.col("PersonNumber").is_in(person_numbers)
+        & (pl.col("DateLeaving").is_null() | (pl.col("DateLeaving") >= datetime(start_year, 1, 1, tzinfo=timezone.utc)))
+        & (pl.col("DateJoining") < datetime(end_year, 1, 1, tzinfo=timezone.utc))
+    )
     df.write_parquet(filename)
-    typer.echo(f"Saved {df.height} party history records to {filename}")
+    typer.echo(f"Saved {df.height} matching party history records to {filename}")
     return filename
 
 
@@ -144,10 +158,14 @@ def download(
 def party_history(
     language: str = typer.Option("DE", help="Party history language, e.g. DE, FR, IT."),
     folder: Path = typer.Option(FOLDER, help="Directory to save party history data."),
+    start_year: int = typer.Option(START_YEAR, help="First transcript year (inclusive)."),
+    end_year: int = typer.Option(2026, help="End year (exclusive)."),
 ) -> None:
-    """Download MemberPartyHistory records for speaker-to-party labeling."""
+    """Download party records for speakers overlapping the transcript date range."""
+    if end_year <= start_year:
+        raise typer.BadParameter("end-year must be greater than start-year")
     client = SwissParlClient(backend="odata")
-    save_party_history(client, folder, language.upper())
+    save_party_history(client, folder, language.upper(), start_year, end_year)
 
 
 @app.command()
