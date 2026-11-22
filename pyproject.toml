@@ -10,6 +10,8 @@ dependencies = [
     "tqdm",
     "torch>=2.14.1",
     "numpy>=2.2.6",
+    "transformers>=5.20.2",
+    "peft>=0.21.3",
 ]
 
 [dependency-groups]
