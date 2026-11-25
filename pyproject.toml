@@ -12,9 +12,21 @@ dependencies = [
     "numpy>=2.2.6",
     "transformers>=5.20.2",
     "peft>=0.21.3",
+    "flash-attn-3",
 ]
+
 
 [dependency-groups]
 dev = [
     "uv",
 ]
+
+
+[tool.uv]
+no-build-isolation = true
+
+
+[tool.uv.sources]
+flash-attn-3 = { git = "https://github.com/Dao-AILab/flash-attention", subdirectory = "hopper" }
+
+
