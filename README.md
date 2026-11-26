@@ -10,17 +10,41 @@ Install [uv](https://docs.astral.sh/uv/) if it is not already available, then sy
 uv sync
 ```
 
+This installs the transcript/business CLI without pulling in the large model stack or compiling FlashAttention. To install the optional embedding dependencies used by `embedder.py`, run:
+
+```fish
+uv sync --extra embeddings
+```
+
+Run a small embedding test (3 German transcripts, each 200–1,500 characters). It saves vectors to `parlament_data/transcript_embeddings_test.parquet`:
+
+```fish
+uv run --extra embeddings python embedder.py
+```
+
+Increase `--limit` or adjust `--max-chars` when you are ready to embed more transcripts. Use `--output` to choose another Parquet file.
+
 ## Transcript data
 
-Download transcript records for a year range. The end year is exclusive:
+Download German transcript records for a year range. The end year is exclusive. With no year options, the command downloads 2000–2025 (skipping yearly files already present) and builds the cleaned training dataset:
+
+```fish
+uv run python training_data.py download
+```
+
+For a smaller range:
 
 ```fish
 uv run python training_data.py download --start-year 2001 --end-year 2002
 ```
 
-This downloads German transcripts into `parlament_data/transcripts_<year>.parquet` and creates or refreshes `parlament_data/all_transcripts.parquet` from yearly Parquet files in that folder.
+Yearly source files are saved as `parlament_data/transcripts_<year>.parquet`. The cleaned training dataset is `parlament_data/all_transcripts_de_cleaned.parquet`. It contains records whose transcript text is marked German (`LanguageOfText == DE`), strips HTML-like tags and editorial markers, excludes empty records and identified test-system placeholders, removes speaker names/person numbers/parliamentary-group fields, and adds the party name, abbreviation, and membership dates active at the transcript time. The original yearly files are kept unchanged so the dataset can be reprocessed; use the `process` command to rebuild the cleaned file from them without re-downloading:
 
-Show five transcript samples from the combined file:
+```fish
+uv run python training_data.py process
+```
+
+Show five transcript samples from the cleaned dataset:
 
 ```fish
 uv run python training_data.py samples --n 5

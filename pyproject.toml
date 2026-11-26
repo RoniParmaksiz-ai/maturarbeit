@@ -8,25 +8,19 @@ dependencies = [
     "swissparlpy",
     "typer",
     "tqdm",
-    "torch>=2.14.1",
-    "numpy>=2.2.6",
-    "transformers>=5.20.2",
-    "peft>=0.21.3",
-    "flash-attn-3",
 ]
 
+[project.optional-dependencies]
+embeddings = [
+    "torch",
+    "numpy",
+    "transformers<5",
+    "peft",
+]
 
 [dependency-groups]
 dev = [
     "uv",
 ]
-
-
-[tool.uv]
-no-build-isolation = true
-
-
-[tool.uv.sources]
-flash-attn-3 = { git = "https://github.com/Dao-AILab/flash-attention", subdirectory = "hopper" }
 
 
