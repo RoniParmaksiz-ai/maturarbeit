@@ -1,6 +1,8 @@
-"""Generate normalized embeddings for cleaned German parliamentary transcripts."""
+"""Generate embeddings for every cleaned German parliamentary transcript."""
 
 import argparse
+import os
+import tempfile
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -13,60 +15,48 @@ from transformers import AutoModel, AutoTokenizer
 MODEL_NAME = "jinaai/jina-embeddings-v5-text-nano"
 MAX_TOKENS = 8192
 DEFAULT_INPUT = Path("parlament_data/all_transcripts_de_cleaned.parquet")
-DEFAULT_OUTPUT = Path("parlament_data/transcript_embeddings_test.parquet")
-DEFAULT_LIMIT = 3
-DEFAULT_MIN_CHARS = 200
-DEFAULT_MAX_CHARS = 1500
+DEFAULT_OUTPUT = Path("parlament_data/transcript_embeddings.parquet")
+DEFAULT_BATCHES = 3
 DEFAULT_BATCH_SIZE = 8
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Embed cleaned German parliamentary transcripts."
+        description="Embed all cleaned parliamentary transcripts in three dataset batches."
     )
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Input transcript Parquet file.")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output embedding Parquet file.")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="Maximum transcripts to embed; omit for all matching rows.")
-    parser.add_argument("--min-chars", type=int, default=DEFAULT_MIN_CHARS, help="Minimum transcript length in characters.")
-    parser.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="Maximum transcript length in characters.")
-    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE, help="Number of transcripts embedded per batch.")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output embeddings Parquet file.")
+    parser.add_argument("--batches", type=int, default=DEFAULT_BATCHES, help="Number of dataset chunks to process (default: 3).")
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE, help="Transcripts per model inference batch, within each dataset chunk.")
+    parser.add_argument("--limit", type=int, default=None, help="Optional maximum number of transcripts; by default, embed all rows.")
     args = parser.parse_args()
-    if args.limit is not None and args.limit < 1:
-        parser.error("--limit must be at least 1")
-    if args.min_chars < 0 or args.max_chars < args.min_chars:
-        parser.error("require 0 <= --min-chars <= --max-chars")
+    if args.batches < 1:
+        parser.error("--batches must be at least 1")
     if args.batch_size < 1:
         parser.error("--batch-size must be at least 1")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be at least 1")
+    if args.input.resolve() == args.output.resolve():
+        parser.error("--output must not overwrite the input file")
     return args
 
 
-def load_transcripts(
-    input_path: Path,
-    limit: int | None,
-    min_chars: int,
-    max_chars: int,
-) -> pl.DataFrame:
-    """Load German non-empty transcripts in the requested character range."""
+def load_transcripts(input_path: Path, limit: int | None) -> pl.DataFrame:
+    """Load all non-empty transcript texts, preserving their metadata columns."""
     if not input_path.is_file():
         raise FileNotFoundError(f"Cleaned transcript file not found: {input_path}")
 
     transcripts = pl.read_parquet(input_path)
     if "Text" not in transcripts.columns:
         raise ValueError(f"Input file must contain a Text column: {input_path}")
-
-    selected = transcripts.filter(
-        pl.col("Text").is_not_null()
-        & pl.col("Text").str.len_chars().is_between(min_chars, max_chars)
+    transcripts = transcripts.filter(
+        pl.col("Text").is_not_null() & (pl.col("Text").str.strip_chars() != "")
     )
-    if "LanguageOfText" in selected.columns:
-        selected = selected.filter(pl.col("LanguageOfText") == "DE")
     if limit is not None:
-        selected = selected.head(limit)
-    if selected.is_empty():
-        raise ValueError(
-            f"No German transcripts between {min_chars} and {max_chars} characters in {input_path}"
-        )
-    return selected
+        transcripts = transcripts.head(limit)
+    if transcripts.is_empty():
+        raise ValueError(f"No non-empty transcript texts found in {input_path}")
+    return transcripts
 
 
 def load_model() -> tuple[AutoModel, AutoTokenizer, torch.device]:
@@ -90,7 +80,7 @@ def load_model() -> tuple[AutoModel, AutoTokenizer, torch.device]:
     model.load_adapter(
         MODEL_NAME,
         adapter_name=task,
-        adapter_kwargs={"subfolder": task},
+        subfolder=f"adapters/{task}",
         max_length=MAX_TOKENS,
     )
     model.set_adapter(task)
@@ -107,7 +97,7 @@ def embed_texts(
     device: torch.device,
     batch_size: int,
 ) -> np.ndarray:
-    """Encode texts in batches and return normalized float32 vectors on CPU."""
+    """Encode texts in small inference batches and return normalized CPU vectors."""
     batches: list[torch.Tensor] = []
     with torch.inference_mode():
         for start in range(0, len(texts), batch_size):
@@ -130,22 +120,12 @@ def embed_texts(
 
 def main() -> None:
     args = parse_args()
-    transcripts = load_transcripts(
-        args.input,
-        limit=args.limit,
-        min_chars=args.min_chars,
-        max_chars=args.max_chars,
-    )
-    print(f"Embedding {len(transcripts)} German transcripts...")
-    model, tokenizer, device = load_model()
-    embeddings = embed_texts(
-        transcripts.get_column("Text").to_list(),
-        model,
-        tokenizer,
-        device,
-        args.batch_size,
-    )
+    transcripts = load_transcripts(args.input, limit=args.limit)
+    row_count = transcripts.height
+    batch_count = min(args.batches, row_count)
+    print(f"Embedding {row_count:,} transcripts in {batch_count} dataset batches...")
 
+    model, tokenizer, device = load_model()
     metadata_columns = [
         column
         for column in (
@@ -156,13 +136,47 @@ def main() -> None:
         )
         if column in transcripts.columns
     ]
-    output = transcripts.select(metadata_columns).with_columns(
-        pl.Series("embedding", embeddings.tolist(), dtype=pl.List(pl.Float32))
-    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_parquet(args.output)
-    print(f"Embedding shape: {embeddings.shape}")
-    print(f"Saved {output.height} embedding rows to {args.output}")
+
+    # Write each dataset chunk as a temporary Parquet shard, then combine shards
+    # into the requested output without keeping all vectors in memory at once.
+    with tempfile.TemporaryDirectory(prefix="transcript-embeddings-", dir=args.output.parent) as temp_dir:
+        shard_paths: list[Path] = []
+        for batch_index in range(batch_count):
+            start = batch_index * row_count // batch_count
+            end = (batch_index + 1) * row_count // batch_count
+            chunk = transcripts.slice(start, end - start)
+            print(f"Dataset batch {batch_index + 1}/{batch_count}: rows {start + 1:,}-{end:,}")
+            vectors = embed_texts(
+                chunk.get_column("Text").to_list(),
+                model,
+                tokenizer,
+                device,
+                args.batch_size,
+            )
+            output_chunk = chunk.select(metadata_columns).with_columns(
+                pl.Series("embedding", vectors, dtype=pl.List(pl.Float32))
+            )
+            shard_path = Path(temp_dir) / f"part-{batch_index:03d}.parquet"
+            output_chunk.write_parquet(shard_path)
+            shard_paths.append(shard_path)
+            print(f"Saved temporary batch with {output_chunk.height:,} rows.")
+
+        with tempfile.NamedTemporaryFile(
+            prefix=f".{args.output.name}.",
+            suffix=".tmp",
+            dir=args.output.parent,
+            delete=False,
+        ) as temporary_output:
+            temporary_output_path = Path(temporary_output.name)
+        try:
+            pl.scan_parquet(shard_paths).sink_parquet(temporary_output_path)
+            os.replace(temporary_output_path, args.output)
+        finally:
+            temporary_output_path.unlink(missing_ok=True)
+
+    print(f"Embedding shape: ({row_count}, {vectors.shape[1]})")
+    print(f"Saved {row_count:,} embedding rows to {args.output}")
 
 
 if __name__ == "__main__":

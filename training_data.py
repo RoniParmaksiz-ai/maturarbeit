@@ -13,6 +13,7 @@ FOLDER = Path("parlament_data")
 START_YEAR = 2000
 END_YEAR = 2026  # Exclusive: downloads 2000 through 2025 by default.
 CLEAN_TRANSCRIPTS_FILE = "all_transcripts_de_cleaned.parquet"
+MAX_TRANSCRIPT_CHARS = 29_000
 SPEAKER_COLUMNS = [
     "PersonNumber",
     "SpeakerFirstName",
@@ -204,6 +205,7 @@ def prepare_transcripts(transcripts: pl.DataFrame, party_history: pl.DataFrame) 
         ).filter(
             pl.col("Text").is_not_null()
             & (pl.col("Text").str.strip_chars() != "")
+            & (pl.col("Text").str.len_chars() <= MAX_TRANSCRIPT_CHARS)
             & ~pl.col("Text").str.contains(_TEST_PLACEHOLDER_PATTERN)
         )
     return prepared

@@ -16,13 +16,13 @@ This installs the transcript/business CLI without pulling in the large model sta
 uv sync --extra embeddings
 ```
 
-Run a small embedding test (3 German transcripts, each 200–1,500 characters). It saves vectors to `parlament_data/transcript_embeddings_test.parquet`:
+Embed every non-empty transcript in the cleaned dataset. By default, `embedder.py` processes the data in 3 sequential dataset batches, uses smaller inference batches of 8 to limit memory use, and saves the vectors with available transcript IDs, dates, and party metadata to `parlament_data/transcript_embeddings.parquet`:
 
 ```fish
 uv run --extra embeddings python embedder.py
 ```
 
-Increase `--limit` or adjust `--max-chars` when you are ready to embed more transcripts. Use `--output` to choose another Parquet file.
+Use `--batches` to change the number of dataset chunks, `--batch-size` to adjust inference memory use, or `--limit 3` for a small test run. The tokenizer truncates each transcript at 8,192 tokens. Use `--output` to choose another Parquet file.
 
 ## Transcript data
 
@@ -38,7 +38,7 @@ For a smaller range:
 uv run python training_data.py download --start-year 2001 --end-year 2002
 ```
 
-Yearly source files are saved as `parlament_data/transcripts_<year>.parquet`. The cleaned training dataset is `parlament_data/all_transcripts_de_cleaned.parquet`. It contains records whose transcript text is marked German (`LanguageOfText == DE`), strips HTML-like tags and editorial markers, excludes empty records and identified test-system placeholders, removes speaker names/person numbers/parliamentary-group fields, and adds the party name, abbreviation, and membership dates active at the transcript time. The original yearly files are kept unchanged so the dataset can be reprocessed; use the `process` command to rebuild the cleaned file from them without re-downloading:
+Yearly source files are saved as `parlament_data/transcripts_<year>.parquet`. The cleaned training dataset is `parlament_data/all_transcripts_de_cleaned.parquet`. It contains records whose transcript text is marked German (`LanguageOfText == DE`), strips HTML-like tags and editorial markers, excludes empty records and identified test-system placeholders, removes speaker names/person numbers/parliamentary-group fields, excludes transcripts longer than 29,000 characters, and adds the party name, abbreviation, and membership dates active at the transcript time. The original yearly files are kept unchanged so the dataset can be reprocessed; use the `process` command to rebuild the cleaned file from them without re-downloading:
 
 ```fish
 uv run python training_data.py process
