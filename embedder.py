@@ -1,7 +1,9 @@
 """Generate embeddings for every cleaned German parliamentary transcript."""
 
 import argparse
+import json
 import os
+import sqlite3
 import tempfile
 from importlib.util import find_spec
 from pathlib import Path
@@ -10,30 +12,23 @@ import numpy as np
 import polars as pl
 import torch
 import torch.nn.functional as F
+from tqdm import tqdm
 from transformers import AutoModel, AutoTokenizer
 
 MODEL_NAME = "jinaai/jina-embeddings-v5-text-nano"
 MAX_TOKENS = 8192
 DEFAULT_INPUT = Path("parlament_data/all_transcripts_de_cleaned.parquet")
 DEFAULT_OUTPUT = Path("parlament_data/transcript_embeddings.parquet")
-DEFAULT_BATCHES = 3
-DEFAULT_BATCH_SIZE = 8
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Embed all cleaned parliamentary transcripts in three dataset batches."
+        description="Embed transcripts one at a time with a resumable progress bar."
     )
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Input transcript Parquet file.")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output embeddings Parquet file.")
-    parser.add_argument("--batches", type=int, default=DEFAULT_BATCHES, help="Number of dataset chunks to process (default: 3).")
-    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE, help="Transcripts per model inference batch, within each dataset chunk.")
     parser.add_argument("--limit", type=int, default=None, help="Optional maximum number of transcripts; by default, embed all rows.")
     args = parser.parse_args()
-    if args.batches < 1:
-        parser.error("--batches must be at least 1")
-    if args.batch_size < 1:
-        parser.error("--batch-size must be at least 1")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be at least 1")
     if args.input.resolve() == args.output.resolve():
@@ -118,14 +113,106 @@ def embed_texts(
     return torch.cat(batches, dim=0).numpy().astype(np.float32, copy=False)
 
 
+def checkpoint_configuration(input_path: Path, limit: int | None, row_count: int) -> str:
+    stat = input_path.stat()
+    return json.dumps(
+        {
+            "input": str(input_path.resolve()),
+            "input_size": stat.st_size,
+            "input_mtime_ns": stat.st_mtime_ns,
+            "limit": limit,
+            "row_count": row_count,
+            "model": MODEL_NAME,
+            "max_tokens": MAX_TOKENS,
+        },
+        sort_keys=True,
+    )
+
+
+def initialize_checkpoint(connection: sqlite3.Connection, configuration: str) -> None:
+    connection.execute(
+        "CREATE TABLE IF NOT EXISTS checkpoint_metadata "
+        "(key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+    )
+    connection.execute(
+        "CREATE TABLE IF NOT EXISTS embeddings "
+        "(row_index INTEGER PRIMARY KEY, vector BLOB NOT NULL)"
+    )
+    saved_configuration = connection.execute(
+        "SELECT value FROM checkpoint_metadata WHERE key = 'configuration'"
+    ).fetchone()
+    if saved_configuration is None:
+        connection.execute(
+            "INSERT INTO checkpoint_metadata (key, value) VALUES ('configuration', ?)",
+            (configuration,),
+        )
+        connection.commit()
+    elif saved_configuration[0] != configuration:
+        raise ValueError(
+            "The existing embedding checkpoint was created for different input/settings. "
+            "Move or delete the checkpoint file to start a fresh run."
+        )
+
+
+def write_output(
+    transcripts: pl.DataFrame,
+    metadata_columns: list[str],
+    connection: sqlite3.Connection,
+    output_path: Path,
+) -> int:
+    """Build the final Parquet file from committed vectors in bounded chunks."""
+    row_count = transcripts.height
+    shard_size = 1000
+    with tempfile.TemporaryDirectory(
+        prefix="transcript-embeddings-", dir=output_path.parent
+    ) as temp_dir:
+        shard_paths: list[Path] = []
+        for shard_index, start in enumerate(range(0, row_count, shard_size)):
+            end = min(start + shard_size, row_count)
+            rows = connection.execute(
+                "SELECT vector FROM embeddings WHERE row_index >= ? AND row_index < ? "
+                "ORDER BY row_index",
+                (start, end),
+            ).fetchall()
+            if len(rows) != end - start:
+                raise RuntimeError(f"Checkpoint is missing embeddings for rows {start}-{end - 1}.")
+            vectors = np.stack(
+                [np.frombuffer(vector, dtype=np.float32) for (vector,) in rows]
+            )
+            chunk = transcripts.slice(start, end - start)
+            output_chunk = (
+                chunk.select(metadata_columns).with_columns(
+                    pl.Series("embedding", vectors, dtype=pl.List(pl.Float32))
+                )
+                if metadata_columns
+                else pl.DataFrame(
+                    {"embedding": vectors.tolist()},
+                    schema={"embedding": pl.List(pl.Float32)},
+                )
+            )
+            shard_path = Path(temp_dir) / f"part-{shard_index:06d}.parquet"
+            output_chunk.write_parquet(shard_path)
+            shard_paths.append(shard_path)
+
+        with tempfile.NamedTemporaryFile(
+            prefix=f".{output_path.name}.",
+            suffix=".tmp",
+            dir=output_path.parent,
+            delete=False,
+        ) as temporary_output:
+            temporary_output_path = Path(temporary_output.name)
+        try:
+            pl.scan_parquet(shard_paths).sink_parquet(temporary_output_path)
+            os.replace(temporary_output_path, output_path)
+        finally:
+            temporary_output_path.unlink(missing_ok=True)
+    return vectors.shape[1]
+
+
 def main() -> None:
     args = parse_args()
     transcripts = load_transcripts(args.input, limit=args.limit)
     row_count = transcripts.height
-    batch_count = min(args.batches, row_count)
-    print(f"Embedding {row_count:,} transcripts in {batch_count} dataset batches...")
-
-    model, tokenizer, device = load_model()
     metadata_columns = [
         column
         for column in (
@@ -137,46 +224,53 @@ def main() -> None:
         if column in transcripts.columns
     ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    checkpoint_path = args.output.with_suffix(args.output.suffix + ".progress.sqlite")
+    configuration = checkpoint_configuration(args.input, args.limit, row_count)
 
-    # Write each dataset chunk as a temporary Parquet shard, then combine shards
-    # into the requested output without keeping all vectors in memory at once.
-    with tempfile.TemporaryDirectory(prefix="transcript-embeddings-", dir=args.output.parent) as temp_dir:
-        shard_paths: list[Path] = []
-        for batch_index in range(batch_count):
-            start = batch_index * row_count // batch_count
-            end = (batch_index + 1) * row_count // batch_count
-            chunk = transcripts.slice(start, end - start)
-            print(f"Dataset batch {batch_index + 1}/{batch_count}: rows {start + 1:,}-{end:,}")
-            vectors = embed_texts(
-                chunk.get_column("Text").to_list(),
-                model,
-                tokenizer,
-                device,
-                args.batch_size,
-            )
-            output_chunk = chunk.select(metadata_columns).with_columns(
-                pl.Series("embedding", vectors, dtype=pl.List(pl.Float32))
-            )
-            shard_path = Path(temp_dir) / f"part-{batch_index:03d}.parquet"
-            output_chunk.write_parquet(shard_path)
-            shard_paths.append(shard_path)
-            print(f"Saved temporary batch with {output_chunk.height:,} rows.")
+    with sqlite3.connect(checkpoint_path) as connection:
+        initialize_checkpoint(connection, configuration)
+        completed = connection.execute(
+            "SELECT COUNT(*), COALESCE(MIN(row_index), -1), COALESCE(MAX(row_index), -1) "
+            "FROM embeddings"
+        ).fetchone()
+        completed_count, first_completed_index, last_completed_index = completed
+        if (
+            completed_count != last_completed_index + 1
+            or (completed_count > 0 and first_completed_index != 0)
+        ):
+            raise RuntimeError("Checkpoint rows are not sequential; refusing to resume it.")
+        if completed_count > row_count:
+            raise RuntimeError("Checkpoint contains more rows than the current input.")
 
-        with tempfile.NamedTemporaryFile(
-            prefix=f".{args.output.name}.",
-            suffix=".tmp",
-            dir=args.output.parent,
-            delete=False,
-        ) as temporary_output:
-            temporary_output_path = Path(temporary_output.name)
-        try:
-            pl.scan_parquet(shard_paths).sink_parquet(temporary_output_path)
-            os.replace(temporary_output_path, args.output)
-        finally:
-            temporary_output_path.unlink(missing_ok=True)
+        if completed_count < row_count:
+            model, tokenizer, device = load_model()
+            texts = transcripts.get_column("Text")
+            with tqdm(
+                total=row_count,
+                initial=completed_count,
+                desc="Embedding transcripts",
+                unit="transcript",
+            ) as progress:
+                for row_index in range(completed_count, row_count):
+                    # Each transcript is encoded and committed separately. If the
+                    # process stops, the next run resumes at the first unfinished row.
+                    vector = embed_texts(
+                        [texts[row_index]], model, tokenizer, device, batch_size=1
+                    )[0]
+                    connection.execute(
+                        "INSERT INTO embeddings (row_index, vector) VALUES (?, ?)",
+                        (row_index, vector.tobytes()),
+                    )
+                    connection.commit()
+                    progress.update(1)
 
-    print(f"Embedding shape: ({row_count}, {vectors.shape[1]})")
+        vector_size = write_output(
+            transcripts, metadata_columns, connection, args.output
+        )
+
+    print(f"Embedding shape: ({row_count}, {vector_size})")
     print(f"Saved {row_count:,} embedding rows to {args.output}")
+    print(f"Resume checkpoint: {checkpoint_path}")
 
 
 if __name__ == "__main__":

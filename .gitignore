@@ -3,5 +3,7 @@
 
 # Python cache and transient files
 __pycache__/
+*.sqlite
+*.sqlite-*
 *.py[cod]
 *$py.class

@@ -16,13 +16,13 @@ This installs the transcript/business CLI without pulling in the large model sta
 uv sync --extra embeddings
 ```
 
-Embed every non-empty transcript in the cleaned dataset. By default, `embedder.py` processes the data in 3 sequential dataset batches, uses smaller inference batches of 8 to limit memory use, and saves the vectors with available transcript IDs, dates, and party metadata to `parlament_data/transcript_embeddings.parquet`:
+Embed every non-empty transcript in the cleaned dataset, one transcript at a time. A progress bar shows completed work, and each vector is saved immediately to a SQLite checkpoint so you can stop the command and run it again later; it resumes at the first transcript not yet embedded. When complete, the vectors and available transcript IDs, dates, and party metadata are written to `parlament_data/transcript_embeddings.parquet`:
 
 ```fish
 uv run --extra embeddings python embedder.py
 ```
 
-Use `--batches` to change the number of dataset chunks, `--batch-size` to adjust inference memory use, or `--limit 3` for a small test run. The tokenizer truncates each transcript at 8,192 tokens. Use `--output` to choose another Parquet file.
+The tokenizer truncates each transcript at 8,192 tokens. Use `--output` to choose another Parquet file, or `--limit 3` for a small test run. The checkpoint is stored next to the output as `<output>.progress.sqlite`; keep it to resume, or delete it to start over. The input file and settings must remain unchanged while resuming.
 
 ## Transcript data
 
