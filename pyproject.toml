@@ -8,6 +8,7 @@ dependencies = [
     "swissparlpy",
     "typer",
     "tqdm",
+    "torchvision>=0.29.2",
 ]
 
 [project.optional-dependencies]
