@@ -8,9 +8,20 @@ dependencies = [
     "swissparlpy",
     "typer",
     "tqdm",
+    "torchvision>=0.29.2",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "torch",
+    "numpy",
+    "transformers<5",
+    "peft",
 ]
 
 [dependency-groups]
 dev = [
     "uv",
 ]
+
+

@@ -1,6 +1,8 @@
 # %%
 from datetime import datetime, timezone
+from html import unescape
 from pathlib import Path
+import re
 
 import polars as pl
 import typer
@@ -9,7 +11,87 @@ from swissparlpy import SwissParlClient
 
 FOLDER = Path("parlament_data")
 START_YEAR = 2000
-END_YEAR = 2001  # Exclusive
+END_YEAR = 2026  # Exclusive: downloads 2000 through 2025 by default.
+CLEAN_TRANSCRIPTS_FILE = "all_transcripts_de_cleaned.parquet"
+MAX_TRANSCRIPT_CHARS = 29_000
+SPEAKER_COLUMNS = [
+    "PersonNumber",
+    "SpeakerFirstName",
+    "SpeakerLastName",
+    "SpeakerFullName",
+    "SpeakerFunction",
+    "ParlGroupName",
+    "ParlGroupAbbreviation",
+    "DisplaySpeaker",
+]
+_TAG_RE = re.compile(r"<[^>]*>")
+_EDITORIAL_MARKER_RE = re.compile(r"\[(?:PAGE\s+\d+|VS|GZ|NB|NAM)\]", re.IGNORECASE)
+_WHITESPACE_RE = re.compile(r"\s+")
+_TEST_PLACEHOLDER_PATTERN = (
+    r"(?is)^\s*(?:"
+    r"das\s+ist\s+der\s+ständerat|test6\s+retest|test|asdf|"
+    r"test\s+vfbdcd\w*\s+test\s+composer|test\s+\d+.*verbalix.*|"
+    r"(?:testabstimmung|testabsrimmung).*|vote\s+de\s+test.*|"
+    r"das\s+ist\s+ein\s+test\s+kann\s+ich\s+jetzt\s+gehen|"
+    r"das\s+ist\s+ein\s+text\s+für\s+den\s+ständerat.*test.*|"
+    r"das\s+ist\s+ein\s+testturnus.*|das\s+ist\s+ein\s+funktionstest.*|"
+    r"ich\s+sitze\s+hier\s+zuhause\s+und\s+bin\s+am\s+testen\s+des\s+readers|"
+    r"guten\s+tag!.*test.*anwendung.*|"
+    r"mit\s+diesem\s+test\s+wollen\s+wir\s+ausprobieren.*amtlichen\s+bulletin.*|"
+    r"test\s+fum\s+test\s+verbalix.*"
+    r")\s*$"
+)
+
+
+def clean_transcript_text(text: str | None) -> str | None:
+    """Remove markup and editorial page markers while preserving transcript words."""
+    if text is None:
+        return None
+    text = unescape(_TAG_RE.sub(" ", text))
+    text = _EDITORIAL_MARKER_RE.sub(" ", text)
+    return _WHITESPACE_RE.sub(" ", text).strip()
+
+
+def save_party_history(
+    client: SwissParlClient,
+    folder: Path,
+    language: str = "DE",
+    start_year: int = START_YEAR,
+    end_year: int = 2026,
+) -> Path:
+    """Download party history overlapping the requested year range for transcript speakers."""
+    folder.mkdir(parents=True, exist_ok=True)
+    filename = folder / f"member_party_history_{start_year}_{end_year - 1}_{language.lower()}.parquet"
+    transcript_files = sorted(folder.glob("transcripts_[0-9][0-9][0-9][0-9].parquet"))
+    if transcript_files:
+        transcript_people = (
+            pl.scan_parquet(transcript_files)
+            .select("PersonNumber")
+            .filter(pl.col("PersonNumber").is_not_null())
+            .unique()
+            .collect()
+        )
+    elif (folder / "all_transcripts.parquet").exists():
+        transcript_people = (
+            pl.scan_parquet(folder / "all_transcripts.parquet")
+            .select("PersonNumber")
+            .filter(pl.col("PersonNumber").is_not_null())
+            .unique()
+            .collect()
+        )
+    else:
+        raise FileNotFoundError(f"No raw transcript Parquet files found in {folder}")
+    person_numbers = transcript_people.get_column("PersonNumber").to_list()
+    history = client.get_data("MemberPartyHistory", Language=language)
+    rows = list(tqdm(history, desc="Party membership history", unit="row"))
+    df = pl.DataFrame(rows).filter(
+        pl.col("PersonNumber").is_in(person_numbers)
+        & (pl.col("DateLeaving").is_null() | (pl.col("DateLeaving") >= datetime(start_year, 1, 1, tzinfo=timezone.utc)))
+        & (pl.col("DateJoining") < datetime(end_year, 1, 1, tzinfo=timezone.utc))
+    )
+    df.write_parquet(filename)
+    typer.echo(f"Saved {df.height} matching party history records to {filename}")
+    return filename
 
 
 def save_businesses(
@@ -53,18 +135,113 @@ def save_transcripts(
     return filename
 
 
-def load_transcripts(folder: Path = FOLDER) -> pl.DataFrame:
-    """Load the combined Parquet file, or combine yearly Parquet files."""
+def load_raw_transcripts(folder: Path = FOLDER) -> pl.DataFrame:
+    """Load yearly source files, falling back to the legacy combined file."""
+    files = sorted(folder.glob("transcripts_[0-9][0-9][0-9][0-9].parquet"))
+    if files:
+        frames = [pl.read_parquet(file_path) for file_path in files]
+        return pl.concat(frames, how="diagonal_relaxed")
+
     combined_file = folder / "all_transcripts.parquet"
     if combined_file.exists():
         return pl.read_parquet(combined_file)
+    raise FileNotFoundError(f"No transcript Parquet files found in {folder}")
 
-    files = sorted(folder.glob("transcripts_*.parquet"))
-    if not files:
-        raise FileNotFoundError(f"No transcript Parquet files found in {folder}")
 
-    frames = [pl.read_parquet(file_path) for file_path in files]
-    return pl.concat(frames, how="diagonal_relaxed")
+def prepare_transcripts(transcripts: pl.DataFrame, party_history: pl.DataFrame) -> pl.DataFrame:
+    """Keep German transcript text and join the speaker's party active at speech time."""
+    if "Language" in transcripts.columns:
+        transcripts = transcripts.filter(pl.col("Language") == "DE")
+    if "LanguageOfText" in transcripts.columns:
+        transcripts = transcripts.filter(pl.col("LanguageOfText") == "DE")
+
+    history = party_history.select(
+        "PersonNumber",
+        pl.col("PartyName").alias("MemberPartyName"),
+        pl.col("PartyAbbreviation").alias("MemberPartyAbbreviation"),
+        pl.col("DateJoining").alias("MemberPartyDateJoining"),
+        pl.col("DateLeaving").alias("MemberPartyDateLeaving"),
+    )
+    indexed = transcripts.with_row_index("_TranscriptRow")
+    joined = indexed.join(history, on="PersonNumber", how="left")
+
+    party_is_current = (
+        pl.col("MemberPartyDateJoining").is_not_null()
+        & (pl.col("MemberPartyDateJoining") <= pl.col("Start"))
+        & (
+            pl.col("MemberPartyDateLeaving").is_null()
+            | (pl.col("MemberPartyDateLeaving") >= pl.col("Start"))
+        )
+    ).fill_null(False)
+
+    # A speaker can have multiple historic party rows. Select the latest row
+    # whose membership interval includes this transcript's start time.
+    prepared = (
+        joined.with_columns(party_is_current.cast(pl.UInt8).alias("_PartyMatch"))
+        .sort(
+            ["_TranscriptRow", "_PartyMatch", "MemberPartyDateJoining"],
+            nulls_last=True,
+        )
+        .unique(subset="_TranscriptRow", keep="last", maintain_order=True)
+        .with_columns(
+            pl.when(pl.col("_PartyMatch") == 1)
+            .then(pl.col(column))
+            .otherwise(None)
+            .alias(column)
+            for column in (
+                "MemberPartyName",
+                "MemberPartyAbbreviation",
+                "MemberPartyDateJoining",
+                "MemberPartyDateLeaving",
+            )
+        )
+        .sort("_TranscriptRow")
+        .drop(["_TranscriptRow", "_PartyMatch", *SPEAKER_COLUMNS], strict=False)
+    )
+
+    if "Text" in prepared.columns:
+        prepared = prepared.with_columns(
+            pl.col("Text").map_elements(clean_transcript_text, return_dtype=pl.String)
+        ).filter(
+            pl.col("Text").is_not_null()
+            & (pl.col("Text").str.strip_chars() != "")
+            & (pl.col("Text").str.len_chars() <= MAX_TRANSCRIPT_CHARS)
+            & ~pl.col("Text").str.contains(_TEST_PLACEHOLDER_PATTERN)
+        )
+    return prepared
+
+
+def process_transcripts(client: SwissParlClient, folder: Path = FOLDER) -> Path:
+    """Create the cleaned, German-only training dataset from downloaded source files."""
+    raw = load_raw_transcripts(folder)
+    if "Start" not in raw.columns or raw.get_column("Start").null_count() == raw.height:
+        raise ValueError("Transcript data needs a Start timestamp to match party history.")
+
+    years = raw.select(
+        pl.col("Start").dt.year().min().alias("first_year"),
+        pl.col("Start").dt.year().max().alias("last_year"),
+    ).row(0)
+    first_year, last_year = years
+    history_file = folder / f"member_party_history_{first_year}_{last_year}_de.parquet"
+    if not history_file.exists():
+        save_party_history(client, folder, "DE", first_year, last_year + 1)
+    history = pl.read_parquet(history_file)
+
+    prepared = prepare_transcripts(raw, history)
+    output_file = folder / CLEAN_TRANSCRIPTS_FILE
+    prepared.write_parquet(output_file)
+    typer.echo(
+        f"Saved {prepared.height} cleaned German transcripts with party history to {output_file}"
+    )
+    return output_file
+
+
+def load_transcripts(folder: Path = FOLDER) -> pl.DataFrame:
+    """Load the cleaned training set when available, otherwise source transcripts."""
+    cleaned_file = folder / CLEAN_TRANSCRIPTS_FILE
+    if cleaned_file.exists():
+        return pl.read_parquet(cleaned_file)
+    return load_raw_transcripts(folder)
 
 
 def read_transcript_samples(
@@ -101,7 +278,7 @@ def download(
     end_year: int = typer.Option(END_YEAR, help="Last year to download (exclusive)."),
     folder: Path = typer.Option(FOLDER, help="Directory for transcript Parquet files."),
 ) -> None:
-    """Download yearly transcripts and combine them into one Parquet file."""
+    """Download yearly German transcripts and build the cleaned training dataset."""
     if end_year <= start_year:
         raise typer.BadParameter("end-year must be greater than start-year")
 
@@ -114,14 +291,35 @@ def download(
             tqdm.write(f"Skipping {year}, already downloaded.")
             continue
 
-        tqdm.write(f"Downloading transcripts for year {year}")
+        tqdm.write(f"Downloading German transcripts for {year}")
         save_transcripts(client, folder, year)
 
-    transcripts = load_transcripts(folder)
-    typer.echo(f"\nTotal transcripts: {transcripts.height}")
-    combined_file = folder / "all_transcripts.parquet"
-    transcripts.write_parquet(combined_file)
-    typer.echo(f"Combined data saved to {combined_file}")
+    process_transcripts(client, folder)
+
+
+@app.command()
+def process(
+    folder: Path = typer.Option(FOLDER, help="Directory containing downloaded transcript Parquet files."),
+) -> None:
+    """Build the cleaned German training dataset from already-downloaded files."""
+    try:
+        process_transcripts(SwissParlClient(backend="odata"), folder)
+    except FileNotFoundError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+
+
+@app.command()
+def party_history(
+    language: str = typer.Option("DE", help="Party history language, e.g. DE, FR, IT."),
+    folder: Path = typer.Option(FOLDER, help="Directory to save party history data."),
+    start_year: int = typer.Option(START_YEAR, help="First transcript year (inclusive)."),
+    end_year: int = typer.Option(2026, help="End year (exclusive)."),
+) -> None:
+    """Download party records for speakers overlapping the transcript date range."""
+    if end_year <= start_year:
+        raise typer.BadParameter("end-year must be greater than start-year")
+    client = SwissParlClient(backend="odata")
+    save_party_history(client, folder, language.upper(), start_year, end_year)
 
 
 @app.command()
@@ -169,18 +367,26 @@ def samples(
     if show_text and "Text" in data.columns:
         for index, row in enumerate(data.iter_rows(named=True), start=1):
             typer.echo(f"\n--- Transcript sample {index} ---")
-            typer.echo(f"ID: {row.get('ID')}")
-            typer.echo(f"Speaker: {row.get('SpeakerFullName')}")
-            typer.echo(
-                f"Parliamentary group: {row.get('ParlGroupName') or '[not available]'}"
-                f" ({row.get('ParlGroupAbbreviation') or 'no abbreviation'})"
-            )
+            typer.echo(f"Transcript ID: {row.get('ID')}")
             typer.echo(f"Date: {row.get('MeetingDate')}")
             typer.echo(f"Language: {row.get('Language')}")
+            party = row.get("MemberPartyName")
+            abbreviation = row.get("MemberPartyAbbreviation")
+            joined = row.get("MemberPartyDateJoining")
+            left = row.get("MemberPartyDateLeaving")
+            if party:
+                joined_text = joined.date().isoformat() if joined else "unknown"
+                left_text = left.date().isoformat() if left else "present"
+                typer.echo(
+                    f"Member party history: {party} ({abbreviation or 'no abbreviation'}); "
+                    f"{joined_text} to {left_text}"
+                )
+            else:
+                typer.echo("Member party history: [not available]")
             typer.echo("\nTranscript text:\n")
-            typer.echo(row.get("Text") or "[No transcript text available]")
+            typer.echo(clean_transcript_text(row.get("Text")) or "[No transcript text available]")
     else:
-        typer.echo(data)
+        typer.echo(data.drop(SPEAKER_COLUMNS, strict=False))
 
 
 if __name__ == "__main__":
