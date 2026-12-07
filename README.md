@@ -33,9 +33,29 @@ uv run python check_embeddings.py --batch-size 1000
 
 The audit checks row counts, transcript metadata/order, and that every vector is finite, 768-dimensional (or matches the file's first vector), and unit-normalized. It does not recompute embeddings, so it cannot prove a vector semantically corresponds to its transcript. The audit checkpoint is `<output>.audit.sqlite`.
 
+## Train a classifier
+
+Train a feed-forward classifier to predict a broad left/middle/right category from transcript embeddings. By default, it uses a reproducible random sample of 10,000 rows and a 70%/15%/15% train/validation/test split. The approximate Swiss-party grouping is defined in `test_model.py`; independent, missing, and unmapped party labels are excluded. It uses a ReLU hidden layer, Adam, and cross-entropy loss.
+
+```fish
+uv run --extra embeddings python test_model.py
+```
+
+Use `--all-data` to train on all rows with a mapped party label, or adjust `--sample-size`, `--epochs`, and `--seed`. Rare output classes with fewer than 10 selected rows are kept in training only. Checkpoints are saved under the Git-ignored `model_checkpoints/` directory after every epoch, along with the best-validation checkpoint. Resume from any epoch checkpoint; replace `RUN_DIRECTORY` below with the run folder printed by the training command:
+
+```fish
+uv run --extra embeddings python test_model.py --resume-from model_checkpoints/RUN_DIRECTORY/epoch_010.pt --epochs 10
+```
+
+To evaluate a saved checkpoint without training again, use `--evaluate-checkpoint`; it recreates the sample and test split recorded in the checkpoint:
+
+```fish
+uv run --extra embeddings python test_model.py --evaluate-checkpoint model_checkpoints/RUN_DIRECTORY/best.pt
+```
+
 ## Transcript data
 
-Download German transcript records for a year range. The end year is exclusive. With no year options, the command downloads 2000–2025 (skipping yearly files already present) and builds the cleaned training dataset:
+Download German transcript records year by year. The end year is exclusive. With no year options, the command downloads 2000–2025 and builds the cleaned training dataset. Yearly transcript data and party history are processed in memory; only the combined cleaned dataset is saved:
 
 ```fish
 uv run python training_data.py download
@@ -47,11 +67,7 @@ For a smaller range:
 uv run python training_data.py download --start-year 2001 --end-year 2002
 ```
 
-Yearly source files are saved as `parlament_data/transcripts_<year>.parquet`. The cleaned training dataset is `parlament_data/all_transcripts_de_cleaned.parquet`. It contains records whose transcript text is marked German (`LanguageOfText == DE`), strips HTML-like tags and editorial markers, excludes empty records and identified test-system placeholders, removes speaker names/person numbers/parliamentary-group fields, excludes transcripts longer than 29,000 characters, and adds the party name, abbreviation, and membership dates active at the transcript time. The original yearly files are kept unchanged so the dataset can be reprocessed; use the `process` command to rebuild the cleaned file from them without re-downloading:
-
-```fish
-uv run python training_data.py process
-```
+The output is `parlament_data/all_transcripts_de_cleaned.parquet`. It contains records whose transcript text is marked German (`LanguageOfText == DE`), strips HTML-like tags and editorial markers, excludes empty records and identified test-system placeholders, removes speaker names/person numbers/parliamentary-group fields, excludes transcripts longer than 29,000 characters, and adds the party name, abbreviation, and membership dates active at the transcript time. Because raw yearly files are not retained, run `download` again if you need to rebuild this dataset.
 
 Show five transcript samples from the cleaned dataset:
 
@@ -62,7 +78,7 @@ uv run python training_data.py samples --n 5
 Read samples from a specific Parquet file instead:
 
 ```fish
-uv run python training_data.py samples --file parlament_data/transcripts_2001.parquet --n 5
+uv run python training_data.py samples --file parlament_data/all_transcripts_de_cleaned.parquet --n 5
 ```
 
 Use `--no-show-text` to display the compact Polars table without printing full transcript text.
