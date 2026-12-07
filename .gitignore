@@ -1,6 +1,10 @@
 # Downloaded transcript/business datasets
 *.parquet
 
+# Model checkpoints and legacy local model output
+/model_checkpoints/
+/parlament_data/party_classifier.pt
+
 # Python cache and transient files
 __pycache__/
 *.sqlite

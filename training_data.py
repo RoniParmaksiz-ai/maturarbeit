@@ -52,6 +52,33 @@ def clean_transcript_text(text: str | None) -> str | None:
     return _WHITESPACE_RE.sub(" ", text).strip()
 
 
+def download_party_history(
+    client: SwissParlClient,
+    transcript_people: pl.DataFrame,
+    language: str,
+    start_year: int,
+    end_year: int,
+) -> pl.DataFrame:
+    """Fetch relevant party history in memory for the supplied transcript speakers."""
+    person_numbers = (
+        transcript_people.select("PersonNumber")
+        .filter(pl.col("PersonNumber").is_not_null())
+        .unique()
+        .get_column("PersonNumber")
+        .to_list()
+    )
+    history = client.get_data("MemberPartyHistory", Language=language)
+    rows = list(tqdm(history, desc="Party membership history", unit="row"))
+    return pl.DataFrame(rows).filter(
+        pl.col("PersonNumber").is_in(person_numbers)
+        & (
+            pl.col("DateLeaving").is_null()
+            | (pl.col("DateLeaving") >= datetime(start_year, 1, 1, tzinfo=timezone.utc))
+        )
+        & (pl.col("DateJoining") < datetime(end_year, 1, 1, tzinfo=timezone.utc))
+    )
+
+
 def save_party_history(
     client: SwissParlClient,
     folder: Path,
@@ -59,7 +86,7 @@ def save_party_history(
     start_year: int = START_YEAR,
     end_year: int = 2026,
 ) -> Path:
-    """Download party history overlapping the requested year range for transcript speakers."""
+    """Download and save party history for speakers in local raw transcript files."""
     folder.mkdir(parents=True, exist_ok=True)
     filename = folder / f"member_party_history_{start_year}_{end_year - 1}_{language.lower()}.parquet"
     transcript_files = sorted(folder.glob("transcripts_[0-9][0-9][0-9][0-9].parquet"))
@@ -81,13 +108,9 @@ def save_party_history(
         )
     else:
         raise FileNotFoundError(f"No raw transcript Parquet files found in {folder}")
-    person_numbers = transcript_people.get_column("PersonNumber").to_list()
-    history = client.get_data("MemberPartyHistory", Language=language)
-    rows = list(tqdm(history, desc="Party membership history", unit="row"))
-    df = pl.DataFrame(rows).filter(
-        pl.col("PersonNumber").is_in(person_numbers)
-        & (pl.col("DateLeaving").is_null() | (pl.col("DateLeaving") >= datetime(start_year, 1, 1, tzinfo=timezone.utc)))
-        & (pl.col("DateJoining") < datetime(end_year, 1, 1, tzinfo=timezone.utc))
+
+    df = download_party_history(
+        client, transcript_people, language, start_year, end_year
     )
     df.write_parquet(filename)
     typer.echo(f"Saved {df.height} matching party history records to {filename}")
@@ -110,25 +133,31 @@ def save_businesses(
     return filename
 
 
-def save_transcripts(
-    client: SwissParlClient,
-    folder: Path,
-    year: int,
-) -> Path:
-    """Download one year's German transcripts and save them as Parquet."""
+def download_transcripts_for_year(
+    client: SwissParlClient, year: int
+) -> pl.DataFrame:
+    """Download one year's German transcript rows into memory without saving them."""
     date_from = datetime(year, 1, 1, tzinfo=timezone.utc)
     date_to = datetime(year + 1, 1, 1, tzinfo=timezone.utc)
-    filename = folder / f"transcripts_{year}.parquet"
-
     transcripts_data = client.get_data(
         "Transcript",
         Language="DE",
         Start__gte=date_from,
         Start__lt=date_to,
     )
-
     rows = list(tqdm(transcripts_data, desc=f"Transcripts {year}", unit="row"))
-    df = pl.DataFrame(rows)
+    return pl.DataFrame(rows)
+
+
+def save_transcripts(
+    client: SwissParlClient,
+    folder: Path,
+    year: int,
+) -> Path:
+    """Download one year's German transcripts and save them as Parquet."""
+    folder.mkdir(parents=True, exist_ok=True)
+    filename = folder / f"transcripts_{year}.parquet"
+    df = download_transcripts_for_year(client, year)
     print(f"{df.height} rows loaded for {year}")
     df.write_parquet(filename)
     print(f"Data saved to {filename}")
@@ -211,9 +240,14 @@ def prepare_transcripts(transcripts: pl.DataFrame, party_history: pl.DataFrame) 
     return prepared
 
 
-def process_transcripts(client: SwissParlClient, folder: Path = FOLDER) -> Path:
-    """Create the cleaned, German-only training dataset from downloaded source files."""
-    raw = load_raw_transcripts(folder)
+def process_transcripts(
+    client: SwissParlClient,
+    folder: Path = FOLDER,
+    raw_transcripts: pl.DataFrame | None = None,
+    party_history: pl.DataFrame | None = None,
+) -> Path:
+    """Create the cleaned German dataset, optionally from in-memory downloads."""
+    raw = raw_transcripts if raw_transcripts is not None else load_raw_transcripts(folder)
     if "Start" not in raw.columns or raw.get_column("Start").null_count() == raw.height:
         raise ValueError("Transcript data needs a Start timestamp to match party history.")
 
@@ -222,12 +256,13 @@ def process_transcripts(client: SwissParlClient, folder: Path = FOLDER) -> Path:
         pl.col("Start").dt.year().max().alias("last_year"),
     ).row(0)
     first_year, last_year = years
-    history_file = folder / f"member_party_history_{first_year}_{last_year}_de.parquet"
-    if not history_file.exists():
-        save_party_history(client, folder, "DE", first_year, last_year + 1)
-    history = pl.read_parquet(history_file)
+    if party_history is None:
+        history_file = folder / f"member_party_history_{first_year}_{last_year}_de.parquet"
+        if not history_file.exists():
+            save_party_history(client, folder, "DE", first_year, last_year + 1)
+        party_history = pl.read_parquet(history_file)
 
-    prepared = prepare_transcripts(raw, history)
+    prepared = prepare_transcripts(raw, party_history)
     output_file = folder / CLEAN_TRANSCRIPTS_FILE
     prepared.write_parquet(output_file)
     typer.echo(
@@ -278,23 +313,38 @@ def download(
     end_year: int = typer.Option(END_YEAR, help="Last year to download (exclusive)."),
     folder: Path = typer.Option(FOLDER, help="Directory for transcript Parquet files."),
 ) -> None:
-    """Download yearly German transcripts and build the cleaned training dataset."""
+    """Download yearly transcripts in memory and save only the cleaned combined dataset."""
     if end_year <= start_year:
         raise typer.BadParameter("end-year must be greater than start-year")
 
     folder.mkdir(parents=True, exist_ok=True)
     client = SwissParlClient(backend="odata")
+    yearly_frames: list[pl.DataFrame] = []
 
     for year in tqdm(range(start_year, end_year), desc="Years", unit="year"):
-        filepath = folder / f"transcripts_{year}.parquet"
-        if filepath.exists():
-            tqdm.write(f"Skipping {year}, already downloaded.")
-            continue
-
         tqdm.write(f"Downloading German transcripts for {year}")
-        save_transcripts(client, folder, year)
+        year_frame = download_transcripts_for_year(client, year)
+        typer.echo(f"{year_frame.height:,} rows received for {year}")
+        if not year_frame.is_empty():
+            yearly_frames.append(year_frame)
 
-    process_transcripts(client, folder)
+    if not yearly_frames:
+        raise typer.BadParameter("No transcript rows were returned for the requested years.")
+
+    raw_transcripts = pl.concat(yearly_frames, how="diagonal_relaxed")
+    party_history = download_party_history(
+        client,
+        raw_transcripts.select("PersonNumber"),
+        "DE",
+        start_year,
+        end_year,
+    )
+    process_transcripts(
+        client,
+        folder,
+        raw_transcripts=raw_transcripts,
+        party_history=party_history,
+    )
 
 
 @app.command()
