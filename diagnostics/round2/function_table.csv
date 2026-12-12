@@ -1,0 +1,18 @@
+Function,n_left,n_right,n_total,n_speakers,median_chars,classification,justification
+Mit-M,4852,9061,13913,198,1563.0,member speech,"substantive debate speeches, both labels, median ~1.5k chars"
+Mit-F,5925,945,6870,91,2054.0,member speech,"substantive debate speeches, median ~2k chars"
+*,2057,1976,4033,226,2063.0,member speech,"substantive policy speeches, balanced labels, median ~2k chars"
+(empty),1428,1401,2829,105,1901.0,member speech,"substantive policy speeches, balanced labels, median ~1.9k chars"
+P-M,315,584,899,15,202.0,presidency/procedural,"median ~200 chars; vote announcements, session procedure"
+BR-M,0,744,744,2,1335.5,government,Federal Council member speaking for the Bundesrat
+P-F,284,0,284,3,138.5,presidency/procedural,median ~140 chars; vote/session announcements
+BR-F,0,122,122,1,1600.0,government,Federal Council member speaking for the Bundesrat
+1VP-M,25,67,92,6,133.0,presidency/procedural,"median ~130 chars; withdrawals, votes, results announced"
+B,62,26,88,20,1699.5,member speech,"substantive debate speeches (median ~1.7k chars), both labels; openings are ordinary member interventions"
+BPR-M,0,45,45,1,1258.0,government,"Bundespräsident (Federal Council member), substantive BR statements"
+1VP-F,36,0,36,3,112.5,presidency/procedural,median ~110 chars; withdrawals and procedural notes
+VPBR-M,0,24,24,1,2341.0,government,Vizepräsident des Bundesrates; speaks as head of department (VBS)
+2VP-M,12,2,14,3,107.0,presidency/procedural,median ~110 chars; faction position announcements
+MIT-M,2,3,5,5,1108.0,member speech,uppercase variant of Mit-M; substantive speeches
+2VP-F,1,0,1,1,3548.0,presidency/procedural,single row; code pattern is 2nd vice-presidency
+MIT-F,1,0,1,1,2921.0,member speech,uppercase variant of Mit-F; substantive speech

@@ -1,0 +1,9 @@
+{
+  "rows": 30000,
+  "unique_ids": 30000,
+  "null_text": 0,
+  "null_label": 0,
+  "null_speaker": 0,
+  "null_embedding": 0,
+  "scrubbed_texts_changed": 5693
+}

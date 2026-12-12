@@ -1,0 +1,101 @@
+{
+  "drop_codes": [
+    "1VP-F",
+    "1VP-M",
+    "2VP-F",
+    "2VP-M",
+    "BPR-M",
+    "BR-F",
+    "BR-M",
+    "P-F",
+    "P-M",
+    "VPBR-M"
+  ],
+  "splits": {
+    "train_idx": {
+      "n_full": 21000,
+      "n_clean": 20009,
+      "n_dropped": 991,
+      "dropped_left": 113,
+      "dropped_right": 878,
+      "kept_left": 10383,
+      "kept_right": 9626,
+      "speakers_full": 209,
+      "speakers_clean": 207
+    },
+    "val_idx": {
+      "n_full": 4500,
+      "n_clean": 3879,
+      "n_dropped": 621,
+      "dropped_left": 288,
+      "dropped_right": 333,
+      "kept_left": 1965,
+      "kept_right": 1914,
+      "speakers_full": 46,
+      "speakers_clean": 45
+    },
+    "test_idx": {
+      "n_full": 4500,
+      "n_clean": 3851,
+      "n_dropped": 649,
+      "dropped_left": 272,
+      "dropped_right": 377,
+      "kept_left": 1979,
+      "kept_right": 1872,
+      "speakers_full": 39,
+      "speakers_clean": 39
+    }
+  },
+  "dropped_per_code": {
+    "1VP-F": {
+      "n": 36,
+      "left": 36,
+      "right": 0
+    },
+    "1VP-M": {
+      "n": 92,
+      "left": 25,
+      "right": 67
+    },
+    "2VP-F": {
+      "n": 1,
+      "left": 1,
+      "right": 0
+    },
+    "2VP-M": {
+      "n": 14,
+      "left": 12,
+      "right": 2
+    },
+    "BPR-M": {
+      "n": 45,
+      "left": 0,
+      "right": 45
+    },
+    "BR-F": {
+      "n": 122,
+      "left": 0,
+      "right": 122
+    },
+    "BR-M": {
+      "n": 744,
+      "left": 0,
+      "right": 744
+    },
+    "P-F": {
+      "n": 284,
+      "left": 284,
+      "right": 0
+    },
+    "P-M": {
+      "n": 899,
+      "left": 315,
+      "right": 584
+    },
+    "VPBR-M": {
+      "n": 24,
+      "left": 0,
+      "right": 24
+    }
+  }
+}

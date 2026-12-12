@@ -1,0 +1,88 @@
+{
+  "charlen_quantiles": [
+    3.0,
+    246.0,
+    499.75,
+    1676.0,
+    3311.0,
+    4509.0,
+    8607.019999999997,
+    26174.0
+  ],
+  "function_counts": [
+    {
+      "Function": "Mit-M",
+      "len": 13913
+    },
+    {
+      "Function": "Mit-F",
+      "len": 6870
+    },
+    {
+      "Function": "*",
+      "len": 4033
+    },
+    {
+      "Function": "",
+      "len": 2829
+    },
+    {
+      "Function": "P-M",
+      "len": 899
+    },
+    {
+      "Function": "BR-M",
+      "len": 744
+    },
+    {
+      "Function": "P-F",
+      "len": 284
+    },
+    {
+      "Function": "BR-F",
+      "len": 122
+    },
+    {
+      "Function": "1VP-M",
+      "len": 92
+    },
+    {
+      "Function": "B",
+      "len": 88
+    },
+    {
+      "Function": "BPR-M",
+      "len": 45
+    },
+    {
+      "Function": "1VP-F",
+      "len": 36
+    },
+    {
+      "Function": "VPBR-M",
+      "len": 24
+    },
+    {
+      "Function": "2VP-M",
+      "len": 14
+    },
+    {
+      "Function": "MIT-M",
+      "len": 5
+    },
+    {
+      "Function": "MIT-F",
+      "len": 1
+    },
+    {
+      "Function": "2VP-F",
+      "len": 1
+    }
+  ],
+  "type_counts": [
+    {
+      "Type": 1,
+      "len": 30000
+    }
+  ]
+}

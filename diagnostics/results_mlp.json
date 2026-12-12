@@ -1,0 +1,16 @@
+{
+  "speaker__mlp_checkpoint": {
+    "val_macro_f1": 0.5561178605992254,
+    "test_macro_f1": 0.5384124148133765,
+    "n_train": 21000,
+    "n_val": 4500,
+    "n_test": 4500
+  },
+  "speaker__mlp_retrained_scaled": {
+    "val_macro_f1": 0.569377990430622,
+    "test_macro_f1": 0.536467252615817,
+    "n_train": 21000,
+    "n_val": 4500,
+    "n_test": 4500
+  }
+}

@@ -1,0 +1,201 @@
+model,class,rank,feature,coef,tag
+word12,right,1,frau,36.18975910132835,form of address/role
+word12,right,2,auffassung,28.800946367276964,substantive policy vocabulary
+word12,right,3,abzulehnen,26.685361403255275,substantive policy vocabulary
+word12,right,4,usw,24.558292681259577,substantive policy vocabulary
+word12,right,5,volk,23.148326672289564,substantive policy vocabulary
+word12,right,6,entsprechend,23.070923059697726,substantive policy vocabulary
+word12,right,7,somit,23.031667441628738,substantive policy vocabulary
+word12,right,8,natürlich,22.756896356527278,substantive policy vocabulary
+word12,right,9,letztendlich,22.194707151852594,substantive policy vocabulary
+word12,right,10,letztlich,21.970269219858857,substantive policy vocabulary
+word12,right,11,linken,20.826545597148918,party/group name or abbreviation
+word12,right,12,der auffassung,18.798672457015144,substantive policy vocabulary
+word12,right,13,fetz,18.730676450522935,person name
+word12,right,14,auffassung dass,18.52327558192019,substantive policy vocabulary
+word12,right,15,herr bundesrat,18.437634472117676,form of address/role
+word12,right,16,glättli,18.162417484138285,person name
+word12,right,17,hier,17.98937013384818,substantive policy vocabulary
+word12,right,18,land,17.97370321933118,substantive policy vocabulary
+word12,right,19,kollege,17.719571459010524,form of address/role
+word12,right,20,zu unterstützen,17.25782963908412,substantive policy vocabulary
+word12,right,21,man,17.126354057348458,substantive policy vocabulary
+word12,right,22,ebenfalls,16.98169181217139,substantive policy vocabulary
+word12,right,23,unserem land,16.966317085564853,substantive policy vocabulary
+word12,right,24,partei fraktion,16.794945990299297,party/group name or abbreviation
+word12,right,25,neuen,16.72274069983886,substantive policy vocabulary
+word12,right,26,bürger,16.700813924439426,substantive policy vocabulary
+word12,right,27,darum,16.303486110574323,substantive policy vocabulary
+word12,right,28,meines,16.301920605302723,substantive policy vocabulary
+word12,right,29,nicht sein,16.17103180207642,substantive policy vocabulary
+word12,right,30,unternehmer,16.120537616315772,substantive policy vocabulary
+word12,right,31,gleichen,16.01123635356895,substantive policy vocabulary
+word12,right,32,schauen sie,15.837488987473233,form of address/role
+word12,right,33,initianten,15.767735884986493,substantive policy vocabulary
+word12,right,34,doch nicht,15.678563602212128,substantive policy vocabulary
+word12,right,35,rechsteiner,15.493952812644682,person name
+word12,right,36,wieder,15.491902128473248,substantive policy vocabulary
+word12,right,37,entwicklungshilfe,15.400658822681661,substantive policy vocabulary
+word12,right,38,geschätzte kollegin,15.328828256544698,form of address/role
+word12,right,39,asylbewerber,15.239565537837233,substantive policy vocabulary
+word12,right,40,linke,15.200613180136374,party/group name or abbreviation
+word12,right,41,sie die,15.138299190042257,substantive policy vocabulary
+word12,right,42,unserem,15.124898300375069,substantive policy vocabulary
+word12,right,43,schweizervolk,14.887237525086503,substantive policy vocabulary
+word12,right,44,zuwanderung,14.855127920619953,substantive policy vocabulary
+word12,right,45,ich danke,14.724330430033094,substantive policy vocabulary
+word12,right,46,ist doch,14.703443498072089,substantive policy vocabulary
+word12,right,47,lediglich,14.691593518013981,substantive policy vocabulary
+word12,right,48,berücksichtigt,14.657629419432025,substantive policy vocabulary
+word12,right,49,dabei,14.647740229491461,substantive policy vocabulary
+word12,right,50,bag,14.644088646540997,substantive policy vocabulary
+word12,left,1,grünen,-78.08079575523175,party/group name or abbreviation
+word12,left,2,wir grünen,-45.247816502704815,party/group name or abbreviation
+word12,left,3,grüne,-43.68124513773641,party/group name or abbreviation
+word12,left,4,grüne fraktion,-36.86794041368088,party/group name or abbreviation
+word12,left,5,die grüne,-36.37949890724677,party/group name or abbreviation
+word12,left,6,deshalb,-31.983938831572203,substantive policy vocabulary
+word12,left,7,dementsprechend,-31.284020821312684,substantive policy vocabulary
+word12,left,8,menschen,-30.559746890981753,substantive policy vocabulary
+word12,left,9,der grünen,-26.26909182047174,party/group name or abbreviation
+word12,left,10,gewissermassen,-25.01636102278508,substantive policy vocabulary
+word12,left,11,die grünen,-24.571338914609385,party/group name or abbreviation
+word12,left,12,minderheitsantrag,-22.076917132044105,substantive policy vocabulary
+word12,left,13,deswegen,-21.03403191007929,substantive policy vocabulary
+word12,left,14,konsumentinnen,-20.735689962532398,substantive policy vocabulary
+word12,left,15,geschichte,-19.280516437722934,substantive policy vocabulary
+word12,left,16,konsumentinnen und,-18.879575163486205,substantive policy vocabulary
+word12,left,17,nämlich,-18.61496919739649,substantive policy vocabulary
+word12,left,18,sagen,-18.541527883937217,substantive policy vocabulary
+word12,left,19,sondern,-18.41155051007749,substantive policy vocabulary
+word12,left,20,und konsumenten,-18.204451638707077,substantive policy vocabulary
+word12,left,21,grünen fraktion,-18.092043335292757,party/group name or abbreviation
+word12,left,22,noch einmal,-18.074904718040223,substantive policy vocabulary
+word12,left,23,zwar,-17.791190973002852,substantive policy vocabulary
+word12,left,24,machen,-17.667932244425852,substantive policy vocabulary
+word12,left,25,sie deshalb,-17.574799910888466,substantive policy vocabulary
+word12,left,26,bloss,-17.293673934452503,substantive policy vocabulary
+word12,left,27,herr,-17.274868489253286,form of address/role
+word12,left,28,ein bisschen,-17.272481900089556,substantive policy vocabulary
+word12,left,29,vorhin,-17.113894939571153,substantive policy vocabulary
+word12,left,30,wichtig,-16.921396921280557,substantive policy vocabulary
+word12,left,31,ubs,-16.884862254271358,substantive policy vocabulary
+word12,left,32,bisschen,-16.840803121401123,substantive policy vocabulary
+word12,left,33,besonders,-16.641582127136246,substantive policy vocabulary
+word12,left,34,bedeutet,-16.525191829201525,substantive policy vocabulary
+word12,left,35,vielen dank,-16.338428975772626,substantive policy vocabulary
+word12,left,36,energien,-16.31323634206601,substantive policy vocabulary
+word12,left,37,stamm,-16.225371754199585,person name
+word12,left,38,wir werden,-16.06524396997244,substantive policy vocabulary
+word12,left,39,wieso,-15.901219083659708,substantive policy vocabulary
+word12,left,40,erinnern,-15.845726551115886,substantive policy vocabulary
+word12,left,41,bürgerinnen,-15.677535387088186,substantive policy vocabulary
+word12,left,42,weil,-15.485135076002202,substantive policy vocabulary
+word12,left,43,das heisst,-15.47220488433683,substantive policy vocabulary
+word12,left,44,argument,-15.433817296870407,substantive policy vocabulary
+word12,left,45,finde,-15.301153771262268,substantive policy vocabulary
+word12,left,46,diskutieren,-15.294961872925244,substantive policy vocabulary
+word12,left,47,braucht,-15.267546056920713,substantive policy vocabulary
+word12,left,48,dass,-15.067606752132356,substantive policy vocabulary
+word12,left,49,zentral,-15.057922756687859,substantive policy vocabulary
+word12,left,50,genau,-15.017116813552825,substantive policy vocabulary
+char,right,1,rau ,4.231326796967514,form of address/role
+char,right,2,frau ,4.222877587796794,form of address/role
+char,right,3,lk ,3.3215720098058408,substantive policy vocabulary
+char,right,4,volk ,3.2800565174690193,party/group name or abbreviation
+char,right,5,olk ,3.2800565174690193,party/group name or abbreviation
+char,right,6,linke,2.851859402191873,party/group name or abbreviation
+char,right,7,link,2.8249491261692463,party/group name or abbreviation
+char,right,8, man ,2.7590160488722946,substantive policy vocabulary
+char,right,9,man ,2.7532947305003646,substantive policy vocabulary
+char,right,10, link,2.749667042957898,party/group name or abbreviation
+char,right,11,inke,2.733493097120306,party/group name or abbreviation
+char,right,12,ffass,2.6496782824578022,substantive policy vocabulary
+char,right,13,uffas,2.6496782824578022,substantive policy vocabulary
+char,right,14,ffas,2.6496782824578022,substantive policy vocabulary
+char,right,15,ke ,2.533766836862276,substantive policy vocabulary
+char,right,16,"srat,",2.488010006430701,form of address/role
+char,right,17,arum ,2.406576740944301,substantive policy vocabulary
+char,right,18, lin,2.390292964308162,party/group name or abbreviation
+char,right,19,uffa,2.3555616513437023,substantive policy vocabulary
+char,right,20,auffa,2.3405168237034153,substantive policy vocabulary
+char,right,21, frau,2.3147914379355177,form of address/role
+char,right,22,rum ,2.224414924695619,substantive policy vocabulary
+char,right,23,frau,2.2059932699209033,form of address/role
+char,right,24,au ,2.167887681158254,substantive policy vocabulary
+char,right,25, man,2.1379510953322822,substantive policy vocabulary
+char,right,26,doch ,2.1369391741243886,substantive policy vocabulary
+char,right,27,land ,2.133609948971514,person name
+char,right,28, auff,2.1119087640585583,substantive policy vocabulary
+char,right,29,uff,2.1047875540251733,substantive policy vocabulary
+char,right,30,hier,2.0856749266701944,substantive policy vocabulary
+char,right,31, hier,2.0729182120042755,substantive policy vocabulary
+char,right,32,ehmer,2.071315310155237,substantive policy vocabulary
+char,right,33,unden,2.0595311274083747,substantive policy vocabulary
+char,right,34, usw,2.0538962149417683,substantive policy vocabulary
+char,right,35,sw.,2.0517864220071527,substantive policy vocabulary
+char,right,36, usw.,2.0517864220071527,substantive policy vocabulary
+char,right,37,usw.,2.0517864220071527,substantive policy vocabulary
+char,right,38, hie,2.0481171992908993,substantive policy vocabulary
+char,right,39, eu ,2.0414102715701667,substantive policy vocabulary
+char,right,40,ffa,2.0372320933853794,substantive policy vocabulary
+char,right,41,auff,2.022061567235889,substantive policy vocabulary
+char,right,42, hi,1.9972063939800484,substantive policy vocabulary
+char,right,43,inken,1.9755776157783198,party/group name or abbreviation
+char,right,44,egin ,1.949580238290129,substantive policy vocabulary
+char,right,45,geben,1.9341583161462776,substantive policy vocabulary
+char,right,46,send,1.9125640728141797,substantive policy vocabulary
+char,right,47, fet,1.9124969070713629,substantive policy vocabulary
+char,right,48,ztend,1.9048792038821853,substantive policy vocabulary
+char,right,49,tendl,1.9048792038821853,substantive policy vocabulary
+char,right,50,fetz,1.9016906180935638,person name
+char,left,1,innen,-6.725552977939288,substantive policy vocabulary
+char,left,2,rüne,-5.63215503473742,party/group name or abbreviation
+char,left,3,grüne,-5.631913612470787,party/group name or abbreviation
+char,left,4,üne,-5.4737050502202065,party/group name or abbreviation
+char,left,5,inne,-4.547369459033672,substantive policy vocabulary
+char,left,6,ünen,-4.494867094596301,party/group name or abbreviation
+char,left,7,ünen ,-4.476728122904485,party/group name or abbreviation
+char,left,8,rünen,-4.4338228527149335,party/group name or abbreviation
+char,left,9,rinne,-4.40115725809201,substantive policy vocabulary
+char,left,10,rinn,-4.368641643452899,substantive policy vocabulary
+char,left,11,erin,-4.115521452670234,substantive policy vocabulary
+char,left,12,erinn,-4.111649900334269,substantive policy vocabulary
+char,left,13,tinne,-3.7957638704380976,substantive policy vocabulary
+char,left,14,tinn,-3.784169479505857,substantive policy vocabulary
+char,left,15,inn,-3.5705245955182994,party/group name or abbreviation
+char,left,16, grün,-3.5236190483785497,party/group name or abbreviation
+char,left,17, grü,-3.3506392324321728,party/group name or abbreviation
+char,left,18,nnen ,-3.1374873512236543,substantive policy vocabulary
+char,left,19,demen,-3.0989290526690025,substantive policy vocabulary
+char,left,20, deme,-3.0640048300912,substantive policy vocabulary
+char,left,21,fraue,-3.025214562315369,substantive policy vocabulary
+char,left,22,deme,-3.0116448470296504,substantive policy vocabulary
+char,left,23,rüne ,-2.968974606563518,party/group name or abbreviation
+char,left,24,rin,-2.897939704767326,substantive policy vocabulary
+char,left,25,üne ,-2.7955947584726575,party/group name or abbreviation
+char,left,26,grü,-2.737367387456174,party/group name or abbreviation
+char,left,27,ntinn,-2.613873510203983,substantive policy vocabulary
+char,left,28,nerin,-2.5352273277652624,substantive policy vocabulary
+char,left,29,grün,-2.504577080352556,party/group name or abbreviation
+char,left,30,tin,-2.4696544351271954,substantive policy vocabulary
+char,left,31,rün,-2.412022055746076,party/group name or abbreviation
+char,left,32,neri,-2.3891331076998368,substantive policy vocabulary
+char,left,33,nnen,-2.340547342009192,substantive policy vocabulary
+char,left,34,ments,-2.325004477429267,substantive policy vocabulary
+char,left,35, mens,-2.3190670594237415,substantive policy vocabulary
+char,left,36,mensc,-2.219576816360637,substantive policy vocabulary
+char,left,37,raue,-2.1069623266698874,substantive policy vocabulary
+char,left,38,serma,-2.095664661537392,substantive policy vocabulary
+char,left,39, wic,-2.0739769482423895,substantive policy vocabulary
+char,left,40, wich,-2.0737668710536186,substantive policy vocabulary
+char,left,41,rauen,-2.032234430076263,substantive policy vocabulary
+char,left,42, men,-2.027935356377138,substantive policy vocabulary
+char,left,43,rr ,-2.0097568850867553,substantive policy vocabulary
+char,left,44,err ,-1.9969057464293927,form of address/role
+char,left,45,herr ,-1.9969057464293927,form of address/role
+char,left,46,sserm,-1.9841071453971189,substantive policy vocabulary
+char,left,47, z. ,-1.9820880230886466,substantive policy vocabulary
+char,left,48, z.,-1.9820880230886466,substantive policy vocabulary
+char,left,49,"isst,",-1.9755718624081955,substantive policy vocabulary
+char,left,50,serm,-1.9619793636236587,substantive policy vocabulary

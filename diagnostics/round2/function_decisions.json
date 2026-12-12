@@ -1,0 +1,70 @@
+{
+  "Mit-M": [
+    "member speech",
+    "substantive debate speeches, both labels, median ~1.5k chars"
+  ],
+  "Mit-F": [
+    "member speech",
+    "substantive debate speeches, median ~2k chars"
+  ],
+  "MIT-M": [
+    "member speech",
+    "uppercase variant of Mit-M; substantive speeches"
+  ],
+  "MIT-F": [
+    "member speech",
+    "uppercase variant of Mit-F; substantive speech"
+  ],
+  "*": [
+    "member speech",
+    "substantive policy speeches, balanced labels, median ~2k chars"
+  ],
+  "": [
+    "member speech",
+    "substantive policy speeches, balanced labels, median ~1.9k chars"
+  ],
+  "B": [
+    "member speech",
+    "substantive debate speeches (median ~1.7k chars), both labels; openings are ordinary member interventions"
+  ],
+  "P-M": [
+    "presidency/procedural",
+    "median ~200 chars; vote announcements, session procedure"
+  ],
+  "P-F": [
+    "presidency/procedural",
+    "median ~140 chars; vote/session announcements"
+  ],
+  "1VP-M": [
+    "presidency/procedural",
+    "median ~130 chars; withdrawals, votes, results announced"
+  ],
+  "1VP-F": [
+    "presidency/procedural",
+    "median ~110 chars; withdrawals and procedural notes"
+  ],
+  "2VP-M": [
+    "presidency/procedural",
+    "median ~110 chars; faction position announcements"
+  ],
+  "2VP-F": [
+    "presidency/procedural",
+    "single row; code pattern is 2nd vice-presidency"
+  ],
+  "BR-M": [
+    "government",
+    "Federal Council member speaking for the Bundesrat"
+  ],
+  "BR-F": [
+    "government",
+    "Federal Council member speaking for the Bundesrat"
+  ],
+  "BPR-M": [
+    "government",
+    "Bundespräsident (Federal Council member), substantive BR statements"
+  ],
+  "VPBR-M": [
+    "government",
+    "Vizepräsident des Bundesrates; speaks as head of department (VBS)"
+  ]
+}

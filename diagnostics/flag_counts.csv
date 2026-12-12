@@ -1,0 +1,16 @@
+flag,label,n,share
+flag_procedural,left,4,0.0002666666666666667
+flag_procedural,right,6,0.0004
+flag_procedural,ALL,10,0.0003333333333333333
+flag_commission,left,372,0.0248
+flag_commission,right,314,0.020933333333333335
+flag_commission,ALL,686,0.022866666666666667
+flag_short200,left,871,0.05806666666666667
+flag_short200,right,1312,0.08746666666666666
+flag_short200,ALL,2183,0.07276666666666666
+flag_federal_council,left,0,0.0
+flag_federal_council,right,890,0.059333333333333335
+flag_federal_council,ALL,890,0.029666666666666668
+flag_any,left,1237,0.08246666666666666
+flag_any,right,2443,0.16286666666666666
+flag_any,ALL,3680,0.12266666666666666

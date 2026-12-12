@@ -1,0 +1,228 @@
+surnames=629 firstnames=388
+word12: extracted top features (C=1000.014129)
+char: extracted top features (C=3)
+word12  right  1 +36.19 'frau' -> form of address/role
+word12  right  2 +28.80 'auffassung' -> substantive policy vocabulary
+word12  right  3 +26.69 'abzulehnen' -> substantive policy vocabulary
+word12  right  4 +24.56 'usw' -> substantive policy vocabulary
+word12  right  5 +23.15 'volk' -> substantive policy vocabulary
+word12  right  6 +23.07 'entsprechend' -> substantive policy vocabulary
+word12  right  7 +23.03 'somit' -> substantive policy vocabulary
+word12  right  8 +22.76 'natürlich' -> substantive policy vocabulary
+word12  right  9 +22.19 'letztendlich' -> substantive policy vocabulary
+word12  right 10 +21.97 'letztlich' -> substantive policy vocabulary
+word12  right 11 +20.83 'linken' -> party/group name or abbreviation
+word12  right 12 +18.80 'der auffassung' -> substantive policy vocabulary
+word12  right 13 +18.73 'fetz' -> person name
+word12  right 14 +18.52 'auffassung dass' -> substantive policy vocabulary
+word12  right 15 +18.44 'herr bundesrat' -> form of address/role
+word12  right 16 +18.16 'glättli' -> person name
+word12  right 17 +17.99 'hier' -> substantive policy vocabulary
+word12  right 18 +17.97 'land' -> substantive policy vocabulary
+word12  right 19 +17.72 'kollege' -> form of address/role
+word12  right 20 +17.26 'zu unterstützen' -> substantive policy vocabulary
+word12  right 21 +17.13 'man' -> substantive policy vocabulary
+word12  right 22 +16.98 'ebenfalls' -> substantive policy vocabulary
+word12  right 23 +16.97 'unserem land' -> substantive policy vocabulary
+word12  right 24 +16.79 'partei fraktion' -> party/group name or abbreviation
+word12  right 25 +16.72 'neuen' -> substantive policy vocabulary
+word12  right 26 +16.70 'bürger' -> substantive policy vocabulary
+word12  right 27 +16.30 'darum' -> substantive policy vocabulary
+word12  right 28 +16.30 'meines' -> substantive policy vocabulary
+word12  right 29 +16.17 'nicht sein' -> substantive policy vocabulary
+word12  right 30 +16.12 'unternehmer' -> substantive policy vocabulary
+word12  right 31 +16.01 'gleichen' -> substantive policy vocabulary
+word12  right 32 +15.84 'schauen sie' -> form of address/role
+word12  right 33 +15.77 'initianten' -> substantive policy vocabulary
+word12  right 34 +15.68 'doch nicht' -> substantive policy vocabulary
+word12  right 35 +15.49 'rechsteiner' -> person name
+word12  right 36 +15.49 'wieder' -> substantive policy vocabulary
+word12  right 37 +15.40 'entwicklungshilfe' -> substantive policy vocabulary
+word12  right 38 +15.33 'geschätzte kollegin' -> form of address/role
+word12  right 39 +15.24 'asylbewerber' -> substantive policy vocabulary
+word12  right 40 +15.20 'linke' -> party/group name or abbreviation
+word12  right 41 +15.14 'sie die' -> substantive policy vocabulary
+word12  right 42 +15.12 'unserem' -> substantive policy vocabulary
+word12  right 43 +14.89 'schweizervolk' -> substantive policy vocabulary
+word12  right 44 +14.86 'zuwanderung' -> substantive policy vocabulary
+word12  right 45 +14.72 'ich danke' -> substantive policy vocabulary
+word12  right 46 +14.70 'ist doch' -> substantive policy vocabulary
+word12  right 47 +14.69 'lediglich' -> substantive policy vocabulary
+word12  right 48 +14.66 'berücksichtigt' -> substantive policy vocabulary
+word12  right 49 +14.65 'dabei' -> substantive policy vocabulary
+word12  right 50 +14.64 'bag' -> substantive policy vocabulary
+word12  left   1 -78.08 'grünen' -> party/group name or abbreviation
+word12  left   2 -45.25 'wir grünen' -> party/group name or abbreviation
+word12  left   3 -43.68 'grüne' -> party/group name or abbreviation
+word12  left   4 -36.87 'grüne fraktion' -> party/group name or abbreviation
+word12  left   5 -36.38 'die grüne' -> party/group name or abbreviation
+word12  left   6 -31.98 'deshalb' -> substantive policy vocabulary
+word12  left   7 -31.28 'dementsprechend' -> substantive policy vocabulary
+word12  left   8 -30.56 'menschen' -> substantive policy vocabulary
+word12  left   9 -26.27 'der grünen' -> party/group name or abbreviation
+word12  left  10 -25.02 'gewissermassen' -> substantive policy vocabulary
+word12  left  11 -24.57 'die grünen' -> party/group name or abbreviation
+word12  left  12 -22.08 'minderheitsantrag' -> substantive policy vocabulary
+word12  left  13 -21.03 'deswegen' -> substantive policy vocabulary
+word12  left  14 -20.74 'konsumentinnen' -> substantive policy vocabulary
+word12  left  15 -19.28 'geschichte' -> substantive policy vocabulary
+word12  left  16 -18.88 'konsumentinnen und' -> substantive policy vocabulary
+word12  left  17 -18.61 'nämlich' -> substantive policy vocabulary
+word12  left  18 -18.54 'sagen' -> substantive policy vocabulary
+word12  left  19 -18.41 'sondern' -> substantive policy vocabulary
+word12  left  20 -18.20 'und konsumenten' -> substantive policy vocabulary
+word12  left  21 -18.09 'grünen fraktion' -> party/group name or abbreviation
+word12  left  22 -18.07 'noch einmal' -> substantive policy vocabulary
+word12  left  23 -17.79 'zwar' -> substantive policy vocabulary
+word12  left  24 -17.67 'machen' -> substantive policy vocabulary
+word12  left  25 -17.57 'sie deshalb' -> substantive policy vocabulary
+word12  left  26 -17.29 'bloss' -> substantive policy vocabulary
+word12  left  27 -17.27 'herr' -> form of address/role
+word12  left  28 -17.27 'ein bisschen' -> substantive policy vocabulary
+word12  left  29 -17.11 'vorhin' -> substantive policy vocabulary
+word12  left  30 -16.92 'wichtig' -> substantive policy vocabulary
+word12  left  31 -16.88 'ubs' -> substantive policy vocabulary
+word12  left  32 -16.84 'bisschen' -> substantive policy vocabulary
+word12  left  33 -16.64 'besonders' -> substantive policy vocabulary
+word12  left  34 -16.53 'bedeutet' -> substantive policy vocabulary
+word12  left  35 -16.34 'vielen dank' -> substantive policy vocabulary
+word12  left  36 -16.31 'energien' -> substantive policy vocabulary
+word12  left  37 -16.23 'stamm' -> person name
+word12  left  38 -16.07 'wir werden' -> substantive policy vocabulary
+word12  left  39 -15.90 'wieso' -> substantive policy vocabulary
+word12  left  40 -15.85 'erinnern' -> substantive policy vocabulary
+word12  left  41 -15.68 'bürgerinnen' -> substantive policy vocabulary
+word12  left  42 -15.49 'weil' -> substantive policy vocabulary
+word12  left  43 -15.47 'das heisst' -> substantive policy vocabulary
+word12  left  44 -15.43 'argument' -> substantive policy vocabulary
+word12  left  45 -15.30 'finde' -> substantive policy vocabulary
+word12  left  46 -15.29 'diskutieren' -> substantive policy vocabulary
+word12  left  47 -15.27 'braucht' -> substantive policy vocabulary
+word12  left  48 -15.07 'dass' -> substantive policy vocabulary
+word12  left  49 -15.06 'zentral' -> substantive policy vocabulary
+word12  left  50 -15.02 'genau' -> substantive policy vocabulary
+char    right  1 +4.23 'rau ' -> form of address/role
+char    right  2 +4.22 'frau ' -> form of address/role
+char    right  3 +3.32 'lk ' -> substantive policy vocabulary
+char    right  4 +3.28 'volk ' -> party/group name or abbreviation
+char    right  5 +3.28 'olk ' -> party/group name or abbreviation
+char    right  6 +2.85 'linke' -> party/group name or abbreviation
+char    right  7 +2.82 'link' -> party/group name or abbreviation
+char    right  8 +2.76 ' man ' -> substantive policy vocabulary
+char    right  9 +2.75 'man ' -> substantive policy vocabulary
+char    right 10 +2.75 ' link' -> party/group name or abbreviation
+char    right 11 +2.73 'inke' -> party/group name or abbreviation
+char    right 12 +2.65 'ffass' -> substantive policy vocabulary
+char    right 13 +2.65 'uffas' -> substantive policy vocabulary
+char    right 14 +2.65 'ffas' -> substantive policy vocabulary
+char    right 15 +2.53 'ke ' -> substantive policy vocabulary
+char    right 16 +2.49 'srat,' -> form of address/role
+char    right 17 +2.41 'arum ' -> substantive policy vocabulary
+char    right 18 +2.39 ' lin' -> party/group name or abbreviation
+char    right 19 +2.36 'uffa' -> substantive policy vocabulary
+char    right 20 +2.34 'auffa' -> substantive policy vocabulary
+char    right 21 +2.31 ' frau' -> form of address/role
+char    right 22 +2.22 'rum ' -> substantive policy vocabulary
+char    right 23 +2.21 'frau' -> form of address/role
+char    right 24 +2.17 'au ' -> substantive policy vocabulary
+char    right 25 +2.14 ' man' -> substantive policy vocabulary
+char    right 26 +2.14 'doch ' -> substantive policy vocabulary
+char    right 27 +2.13 'land ' -> person name
+char    right 28 +2.11 ' auff' -> substantive policy vocabulary
+char    right 29 +2.10 'uff' -> substantive policy vocabulary
+char    right 30 +2.09 'hier' -> substantive policy vocabulary
+char    right 31 +2.07 ' hier' -> substantive policy vocabulary
+char    right 32 +2.07 'ehmer' -> substantive policy vocabulary
+char    right 33 +2.06 'unden' -> substantive policy vocabulary
+char    right 34 +2.05 ' usw' -> substantive policy vocabulary
+char    right 35 +2.05 'sw.' -> substantive policy vocabulary
+char    right 36 +2.05 ' usw.' -> substantive policy vocabulary
+char    right 37 +2.05 'usw.' -> substantive policy vocabulary
+char    right 38 +2.05 ' hie' -> substantive policy vocabulary
+char    right 39 +2.04 ' eu ' -> substantive policy vocabulary
+char    right 40 +2.04 'ffa' -> substantive policy vocabulary
+char    right 41 +2.02 'auff' -> substantive policy vocabulary
+char    right 42 +2.00 ' hi' -> substantive policy vocabulary
+char    right 43 +1.98 'inken' -> party/group name or abbreviation
+char    right 44 +1.95 'egin ' -> substantive policy vocabulary
+char    right 45 +1.93 'geben' -> substantive policy vocabulary
+char    right 46 +1.91 'send' -> substantive policy vocabulary
+char    right 47 +1.91 ' fet' -> substantive policy vocabulary
+char    right 48 +1.90 'ztend' -> substantive policy vocabulary
+char    right 49 +1.90 'tendl' -> substantive policy vocabulary
+char    right 50 +1.90 'fetz' -> person name
+char    left   1 -6.73 'innen' -> substantive policy vocabulary
+char    left   2 -5.63 'rüne' -> party/group name or abbreviation
+char    left   3 -5.63 'grüne' -> party/group name or abbreviation
+char    left   4 -5.47 'üne' -> party/group name or abbreviation
+char    left   5 -4.55 'inne' -> substantive policy vocabulary
+char    left   6 -4.49 'ünen' -> party/group name or abbreviation
+char    left   7 -4.48 'ünen ' -> party/group name or abbreviation
+char    left   8 -4.43 'rünen' -> party/group name or abbreviation
+char    left   9 -4.40 'rinne' -> substantive policy vocabulary
+char    left  10 -4.37 'rinn' -> substantive policy vocabulary
+char    left  11 -4.12 'erin' -> substantive policy vocabulary
+char    left  12 -4.11 'erinn' -> substantive policy vocabulary
+char    left  13 -3.80 'tinne' -> substantive policy vocabulary
+char    left  14 -3.78 'tinn' -> substantive policy vocabulary
+char    left  15 -3.57 'inn' -> party/group name or abbreviation
+char    left  16 -3.52 ' grün' -> party/group name or abbreviation
+char    left  17 -3.35 ' grü' -> party/group name or abbreviation
+char    left  18 -3.14 'nnen ' -> substantive policy vocabulary
+char    left  19 -3.10 'demen' -> substantive policy vocabulary
+char    left  20 -3.06 ' deme' -> substantive policy vocabulary
+char    left  21 -3.03 'fraue' -> substantive policy vocabulary
+char    left  22 -3.01 'deme' -> substantive policy vocabulary
+char    left  23 -2.97 'rüne ' -> party/group name or abbreviation
+char    left  24 -2.90 'rin' -> substantive policy vocabulary
+char    left  25 -2.80 'üne ' -> party/group name or abbreviation
+char    left  26 -2.74 'grü' -> party/group name or abbreviation
+char    left  27 -2.61 'ntinn' -> substantive policy vocabulary
+char    left  28 -2.54 'nerin' -> substantive policy vocabulary
+char    left  29 -2.50 'grün' -> party/group name or abbreviation
+char    left  30 -2.47 'tin' -> substantive policy vocabulary
+char    left  31 -2.41 'rün' -> party/group name or abbreviation
+char    left  32 -2.39 'neri' -> substantive policy vocabulary
+char    left  33 -2.34 'nnen' -> substantive policy vocabulary
+char    left  34 -2.33 'ments' -> substantive policy vocabulary
+char    left  35 -2.32 ' mens' -> substantive policy vocabulary
+char    left  36 -2.22 'mensc' -> substantive policy vocabulary
+char    left  37 -2.11 'raue' -> substantive policy vocabulary
+char    left  38 -2.10 'serma' -> substantive policy vocabulary
+char    left  39 -2.07 ' wic' -> substantive policy vocabulary
+char    left  40 -2.07 ' wich' -> substantive policy vocabulary
+char    left  41 -2.03 'rauen' -> substantive policy vocabulary
+char    left  42 -2.03 ' men' -> substantive policy vocabulary
+char    left  43 -2.01 'rr ' -> substantive policy vocabulary
+char    left  44 -2.00 'err ' -> form of address/role
+char    left  45 -2.00 'herr ' -> form of address/role
+char    left  46 -1.98 'sserm' -> substantive policy vocabulary
+char    left  47 -1.98 ' z. ' -> substantive policy vocabulary
+char    left  48 -1.98 ' z.' -> substantive policy vocabulary
+char    left  49 -1.98 'isst,' -> substantive policy vocabulary
+char    left  50 -1.96 'serm' -> substantive policy vocabulary
+stop terms: 646 text terms, 31 char grams
+    C=0.01 val=0.5866
+    C=0.03 val=0.6056
+    C=0.1 val=0.6402
+    C=0.3 val=0.6676
+    C=1 val=0.7003
+    C=3 val=0.7087
+    C=10 val=0.7110
+    C=30 val=0.7115
+    C=100 val=0.7131
+    C=316.23 val=0.7126
+/home/roni/projects/maturarbeit/.venv/lib/python3.14/site-packages/sklearn/feature_extraction/text.py:549: UserWarning: The parameter 'stop_words' will not be used since 'analyzer' != 'word'
+  warnings.warn(
+ablated word12: C=100 val=0.7131 test=0.6721 (was C=1000.014129 test=0.6801)
+    C=0.01 val=0.6068
+    C=0.03 val=0.6364
+    C=0.1 val=0.6736
+    C=0.3 val=0.6814
+    C=1 val=0.6902
+    C=3 val=0.6936
+    C=10 val=0.6933
+    C=30 val=0.6845
+    C=100 val=0.6829
+ablated char: C=3 val=0.6936 test=0.6642 (was C=3 test=0.6822)
+saved top_features.csv, stop_terms.json, probs_ablated.npz, results_ablated.json, ablated_texts.parquet

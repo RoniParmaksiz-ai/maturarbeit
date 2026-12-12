@@ -1,0 +1,61 @@
+{
+  "embeddings": {
+    "path": "parlament_data/transcript_embeddings_binary30k_scrubbed.parquet",
+    "columns": [
+      "ID",
+      "MeetingDate",
+      "MemberPartyName",
+      "MemberPartyAbbreviation",
+      "PersonNumber",
+      "label",
+      "embedding"
+    ]
+  },
+  "binary_sample": {
+    "path": "parlament_data/binary_sample_30k.parquet",
+    "columns": [
+      "ID",
+      "Text",
+      "MeetingDate",
+      "MemberPartyName",
+      "MemberPartyAbbreviation",
+      "label",
+      "PersonNumber"
+    ]
+  },
+  "cleaned": {
+    "path": "parlament_data/all_transcripts_de_cleaned.parquet",
+    "columns": [
+      "ID",
+      "Language",
+      "IdSubject",
+      "VoteId",
+      "Type",
+      "Text",
+      "MeetingCouncilAbbreviation",
+      "MeetingDate",
+      "MeetingVerbalixOid",
+      "IdSession",
+      "CouncilId",
+      "CouncilName",
+      "CantonId",
+      "CantonName",
+      "CantonAbbreviation",
+      "SortOrder",
+      "Start",
+      "End",
+      "Function",
+      "LanguageOfText",
+      "Modified",
+      "StartTimeWithTimezone",
+      "EndTimeWithTimezone",
+      "VoteBusinessNumber",
+      "VoteBusinessShortNumber",
+      "VoteBusinessTitle",
+      "MemberPartyName",
+      "MemberPartyAbbreviation",
+      "MemberPartyDateJoining",
+      "MemberPartyDateLeaving"
+    ]
+  }
+}
