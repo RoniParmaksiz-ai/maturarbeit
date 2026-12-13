@@ -1,0 +1,43 @@
+late w=0.0 val=0.5902
+late w=0.1 val=0.6267
+late w=0.2 val=0.6620
+late w=0.3 val=0.6867
+late w=0.4 val=0.7001
+late w=0.5 val=0.7072
+late w=0.6 val=0.7092
+late w=0.7 val=0.7118
+late w=0.8 val=0.7143
+late w=0.9 val=0.7146
+late w=1.0 val=0.7131
+late fusion best w=0.9 val=0.7146 test=0.6735
+saved probs_late.npz / results_late.json
+early alpha=3.0 tuning ...
+    C=0.01 val=0.5867
+    C=0.03 val=0.5905
+    C=0.1 val=0.6045
+    C=0.3 val=0.6298
+    C=1 val=0.6606
+    C=3 val=0.6817
+    C=10 val=0.6954
+/home/roni/projects/maturarbeit/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+    C=30 val=0.6842
+/home/roni/projects/maturarbeit/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+    C=100 val=0.6564
+  alpha=3.0 C=10 val=0.6954 test=0.6634
+saved probs_early_3p0.npz / results_early_3p0.json
