@@ -1,0 +1,858 @@
+{
+  "table": [
+    {
+      "spec": "v3a",
+      "model": "word12",
+      "C": 10,
+      "extended": 0,
+      "val_macro_f1": 0.7164609595935387,
+      "test_macro_f1": 0.6811212853792804,
+      "test_ci95": [
+        0.621653643324967,
+        0.7223439039783115
+      ]
+    },
+    {
+      "spec": "v3b",
+      "model": "word12",
+      "C": 30,
+      "extended": 0,
+      "val_macro_f1": 0.7096896257702942,
+      "test_macro_f1": 0.672409677142334,
+      "test_ci95": [
+        0.6106546637904768,
+        0.7100677866819136
+      ],
+      "paired_diff_vs_v3a": -0.008711608236946389,
+      "paired_ci95_vs_v3a": [
+        -0.018807434043964167,
+        -0.0013760439004500027
+      ]
+    },
+    {
+      "spec": "n1",
+      "model": "word12",
+      "C": 30,
+      "extended": 0,
+      "val_macro_f1": 0.7037397871175175,
+      "test_macro_f1": 0.6736415334442802,
+      "test_ci95": [
+        0.6169365084036583,
+        0.7093183612264082
+      ],
+      "paired_diff_vs_v3a": -0.007479751935000167,
+      "paired_ci95_vs_v3a": [
+        -0.020533848154760444,
+        0.0014041195941067114
+      ]
+    },
+    {
+      "spec": "n2",
+      "model": "word12",
+      "C": 100,
+      "extended": 1,
+      "val_macro_f1": 0.707554924443436,
+      "test_macro_f1": 0.6677992520049851,
+      "test_ci95": [
+        0.6068770839419645,
+        0.7020872274846294
+      ],
+      "paired_diff_vs_v3a": -0.013322033374295272,
+      "paired_ci95_vs_v3a": [
+        -0.02964495379295652,
+        0.0015384277285270392
+      ]
+    },
+    {
+      "spec": "n3",
+      "model": "word12",
+      "C": 100,
+      "extended": 1,
+      "val_macro_f1": 0.7005582041637719,
+      "test_macro_f1": 0.6583700918770055,
+      "test_ci95": [
+        0.6015329913272088,
+        0.6952408097284031
+      ],
+      "paired_diff_vs_v3a": -0.022751193502274947,
+      "paired_ci95_vs_v3a": [
+        -0.038670546402169326,
+        -0.01102892666415768
+      ]
+    },
+    {
+      "spec": "v3a",
+      "model": "wordchar",
+      "C": 100,
+      "extended": 1,
+      "val_macro_f1": 0.7176846880074339,
+      "test_macro_f1": 0.6887531175300041,
+      "test_ci95": [
+        0.6222577278940041,
+        0.7227253989596328
+      ]
+    },
+    {
+      "spec": "v3b",
+      "model": "wordchar",
+      "C": 30,
+      "extended": 0,
+      "val_macro_f1": 0.7097348114755413,
+      "test_macro_f1": 0.6860993252361673,
+      "test_ci95": [
+        0.625057236468605,
+        0.7278669727302446
+      ],
+      "paired_diff_vs_v3a": -0.0026537922938367764,
+      "paired_ci95_vs_v3a": [
+        -0.010350444025137146,
+        0.005155265667586967
+      ]
+    },
+    {
+      "spec": "n1",
+      "model": "wordchar",
+      "C": 3,
+      "extended": 0,
+      "val_macro_f1": 0.7065536259074591,
+      "test_macro_f1": 0.682716909010292,
+      "test_ci95": [
+        0.6193991457932265,
+        0.7269104106952587
+      ],
+      "paired_diff_vs_v3a": -0.006036208519712094,
+      "paired_ci95_vs_v3a": [
+        -0.017249521937020194,
+        0.005746870195559072
+      ]
+    },
+    {
+      "spec": "n2",
+      "model": "wordchar",
+      "C": 3,
+      "extended": 0,
+      "val_macro_f1": 0.7028226675285498,
+      "test_macro_f1": 0.6763182704688635,
+      "test_ci95": [
+        0.6115930131236514,
+        0.7176588206345876
+      ],
+      "paired_diff_vs_v3a": -0.01243484706114062,
+      "paired_ci95_vs_v3a": [
+        -0.02291186385485629,
+        -0.004476080601078114
+      ]
+    },
+    {
+      "spec": "n3",
+      "model": "wordchar",
+      "C": 3,
+      "extended": 0,
+      "val_macro_f1": 0.7003996937949436,
+      "test_macro_f1": 0.666057789645496,
+      "test_ci95": [
+        0.6002585531746115,
+        0.7052572057637425
+      ],
+      "paired_diff_vs_v3a": -0.02269532788450812,
+      "paired_ci95_vs_v3a": [
+        -0.03128791935974123,
+        -0.015995437337656834
+      ]
+    }
+  ],
+  "decision": {
+    "rule": "v3B+N3 unless its best validation F1 is >0.02 below v3A's best validation F1",
+    "n3_val_minus_v3a": -0.017126483843662,
+    "main_spec": "n3",
+    "main_model": "word12",
+    "main_C": 100
+  },
+  "selected_comparisons": {
+    "v3a": {
+      "model": "wordchar",
+      "C": 100,
+      "val_macro_f1": 0.7176846880074339,
+      "test_macro_f1": 0.6887531175300041,
+      "test_ci95": [
+        0.6227868546591597,
+        0.7264819010618933
+      ],
+      "test_diff_vs_selected_v3a": 0.0,
+      "paired_ci95_vs_selected_v3a": [
+        0.0,
+        0.0
+      ]
+    },
+    "v3b": {
+      "model": "wordchar",
+      "C": 30,
+      "val_macro_f1": 0.7097348114755413,
+      "test_macro_f1": 0.6860993252361673,
+      "test_ci95": [
+        0.622905903245895,
+        0.7255663955021323
+      ],
+      "test_diff_vs_selected_v3a": -0.0026537922938367764,
+      "paired_ci95_vs_selected_v3a": [
+        -0.010571320051202551,
+        0.0051635964634108725
+      ]
+    },
+    "n1": {
+      "model": "wordchar",
+      "C": 3,
+      "val_macro_f1": 0.7065536259074591,
+      "test_macro_f1": 0.682716909010292,
+      "test_ci95": [
+        0.6175216543533535,
+        0.725598167234558
+      ],
+      "test_diff_vs_selected_v3a": -0.006036208519712094,
+      "paired_ci95_vs_selected_v3a": [
+        -0.017001176483846064,
+        0.005199392571153005
+      ]
+    },
+    "n2": {
+      "model": "word12",
+      "C": 100,
+      "val_macro_f1": 0.707554924443436,
+      "test_macro_f1": 0.6677992520049851,
+      "test_ci95": [
+        0.6118707485783945,
+        0.7033186875449561
+      ],
+      "test_diff_vs_selected_v3a": -0.02095386552501899,
+      "paired_ci95_vs_selected_v3a": [
+        -0.034744712833197695,
+        -0.006706219518279224
+      ]
+    },
+    "n3": {
+      "model": "word12",
+      "C": 100,
+      "val_macro_f1": 0.7005582041637719,
+      "test_macro_f1": 0.6583700918770055,
+      "test_ci95": [
+        0.5930570166974375,
+        0.6972819888196812
+      ],
+      "test_diff_vs_selected_v3a": -0.030383025652998663,
+      "paired_ci95_vs_selected_v3a": [
+        -0.045508599471640016,
+        -0.016049891027820305
+      ]
+    }
+  },
+  "top_features_n3": {
+    "left": [
+      {
+        "feature": "dementsprechend",
+        "coef_toward_class": 17.94900978506538,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "deshalb",
+        "coef_toward_class": 15.590501264199052,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "gewissermassen",
+        "coef_toward_class": 14.426719455877206,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "menschen",
+        "coef_toward_class": 13.199699218029558,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "deswegen",
+        "coef_toward_class": 12.401027833614705,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "sagen",
+        "coef_toward_class": 11.525499223104935,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "minderheitsantrag",
+        "coef_toward_class": 10.533237738178807,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "geschichte",
+        "coef_toward_class": 10.151481054638051,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "machen",
+        "coef_toward_class": 10.018668623340893,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "bloss",
+        "coef_toward_class": 9.982830264018709,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "n\u00e4mlich",
+        "coef_toward_class": 9.603608103541884,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "zwar",
+        "coef_toward_class": 9.541600780946638,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "noch einmal",
+        "coef_toward_class": 9.489001361946032,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "b\u00fcrger und",
+        "coef_toward_class": 9.412736828958588,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "sondern",
+        "coef_toward_class": 9.400081899905334,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "sie deshalb",
+        "coef_toward_class": 9.087308947743445,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "erinnern",
+        "coef_toward_class": 8.736077662166986,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "die",
+        "coef_toward_class": 8.73186939657626,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "zentral",
+        "coef_toward_class": 8.726740435307471,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "vorhin",
+        "coef_toward_class": 8.71087865165952,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "besonders",
+        "coef_toward_class": 8.571540521626478,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "wichtig",
+        "coef_toward_class": 8.43062329314816,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "personal",
+        "coef_toward_class": 8.148344128025544,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "wir werden",
+        "coef_toward_class": 8.133385223962932,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "\u00f6kologischen",
+        "coef_toward_class": 8.122035881385568,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "st\u00e4nderat",
+        "coef_toward_class": 8.114506433604266,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "kinder",
+        "coef_toward_class": 8.08571287217533,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "dass",
+        "coef_toward_class": 7.975978871544018,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "frauen",
+        "coef_toward_class": 7.900535325385352,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "bedeutet",
+        "coef_toward_class": 7.878268067228465,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "klar",
+        "coef_toward_class": 7.8174460948872335,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "doch doch",
+        "coef_toward_class": 7.8074647520352505,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "argument",
+        "coef_toward_class": 7.732977622402064,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "ressourcen",
+        "coef_toward_class": 7.629410779599383,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "ein bisschen",
+        "coef_toward_class": 7.583634361815636,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "genau",
+        "coef_toward_class": 7.578666689476909,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "zum",
+        "coef_toward_class": 7.556819459493513,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "abbau",
+        "coef_toward_class": 7.4896718629747,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "sie best\u00e4tigen",
+        "coef_toward_class": 7.456605454884283,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "b\u00fcrgerlichen",
+        "coef_toward_class": 7.437474725881386,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "debatte",
+        "coef_toward_class": 7.426314891131096,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "weil",
+        "coef_toward_class": 7.326581466888138,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "bisschen",
+        "coef_toward_class": 7.312199218302205,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "vielen dank",
+        "coef_toward_class": 7.279665689896351,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "diesen zusammenhang",
+        "coef_toward_class": 7.254545739513983,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "wieso",
+        "coef_toward_class": 7.252145244892031,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "energien",
+        "coef_toward_class": 7.212780728781402,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "eine",
+        "coef_toward_class": 7.207621602730033,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "diskutieren",
+        "coef_toward_class": 7.186960288706072,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "finde",
+        "coef_toward_class": 7.170320620458475,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      }
+    ],
+    "right": [
+      {
+        "feature": "auffassung",
+        "coef_toward_class": 13.906478591020297,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "abzulehnen",
+        "coef_toward_class": 13.171879620365727,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "letztendlich",
+        "coef_toward_class": 12.422409434608166,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "usw",
+        "coef_toward_class": 12.256820338197404,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "volk",
+        "coef_toward_class": 11.481748902041412,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "entsprechend",
+        "coef_toward_class": 11.216527425770476,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "man",
+        "coef_toward_class": 11.070240520649008,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "somit",
+        "coef_toward_class": 11.062825012651121,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "hier",
+        "coef_toward_class": 10.629643449074624,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "linken",
+        "coef_toward_class": 10.43786552254506,
+        "char": false,
+        "tag": "party/group name or abbreviation"
+      },
+      {
+        "feature": "letztlich",
+        "coef_toward_class": 10.398971795588476,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "nat\u00fcrlich",
+        "coef_toward_class": 10.044294748768776,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "auffassung dass",
+        "coef_toward_class": 9.44292510613019,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "asylbewerber",
+        "coef_toward_class": 8.929966288840284,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "schweizervolk",
+        "coef_toward_class": 8.754069005404544,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "entwicklungshilfe",
+        "coef_toward_class": 8.739397261956318,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "der auffassung",
+        "coef_toward_class": 8.681077553518728,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "ist doch",
+        "coef_toward_class": 8.56262882740048,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "land",
+        "coef_toward_class": 8.554150978385804,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "schauen sie",
+        "coef_toward_class": 8.413369155014552,
+        "char": false,
+        "tag": "form of address/role"
+      },
+      {
+        "feature": "ebenfalls",
+        "coef_toward_class": 8.380683314113103,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "ich danke",
+        "coef_toward_class": 8.320456138064431,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "gleichen",
+        "coef_toward_class": 8.218654626755308,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "nicht sein",
+        "coef_toward_class": 8.215272177923397,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "ber\u00fccksichtigt",
+        "coef_toward_class": 8.212682909869082,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "unserem land",
+        "coef_toward_class": 8.148763196720255,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "initianten",
+        "coef_toward_class": 8.043921957145686,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "neuen",
+        "coef_toward_class": 8.021514829729584,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "linke",
+        "coef_toward_class": 8.019175193046893,
+        "char": false,
+        "tag": "party/group name or abbreviation"
+      },
+      {
+        "feature": "ansonsten",
+        "coef_toward_class": 7.99218792516981,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "vergangenen",
+        "coef_toward_class": 7.991173159129658,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "meines",
+        "coef_toward_class": 7.969892405021937,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "darum",
+        "coef_toward_class": 7.8540907056501394,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "doch nicht",
+        "coef_toward_class": 7.721409551562346,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "vollumf\u00e4nglich",
+        "coef_toward_class": 7.668418270232974,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "zu unterst\u00fctzen",
+        "coef_toward_class": 7.62580351046888,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "lediglich",
+        "coef_toward_class": 7.607059903358148,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "rahmenabkommen",
+        "coef_toward_class": 7.591250015542752,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "bag",
+        "coef_toward_class": 7.582507759422467,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "kollege",
+        "coef_toward_class": 7.563186620357933,
+        "char": false,
+        "tag": "form of address/role"
+      },
+      {
+        "feature": "zuwanderung",
+        "coef_toward_class": 7.517092827892829,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "dem volk",
+        "coef_toward_class": 7.491372384699502,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "die ausgaben",
+        "coef_toward_class": 7.490640733217035,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "wesentlich",
+        "coef_toward_class": 7.434817972632209,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "unternehmer",
+        "coef_toward_class": 7.370030145574779,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "auflagen",
+        "coef_toward_class": 7.3647329103450225,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "der praxis",
+        "coef_toward_class": 7.349326300554003,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "die linke",
+        "coef_toward_class": 7.3389113853687284,
+        "char": false,
+        "tag": "party/group name or abbreviation"
+      },
+      {
+        "feature": "mit dass",
+        "coef_toward_class": 7.29446921955699,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      },
+      {
+        "feature": "namens der",
+        "coef_toward_class": 7.206147357745645,
+        "char": false,
+        "tag": "substantive policy vocabulary"
+      }
+    ]
+  },
+  "main_spec_C": {
+    "word12": 100,
+    "wordchar": 3
+  }
+}

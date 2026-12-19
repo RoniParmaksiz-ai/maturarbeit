@@ -1,0 +1,38 @@
+{
+  "EuroBERT/EuroBERT-210m": {
+    "model": "EuroBERT/EuroBERT-210m",
+    "load_method": "AutoModelForSequenceClassification(trust_remote_code=True)",
+    "model_class": "EuroBertForSequenceClassification",
+    "status": "ok",
+    "first_batch_loss": 0.6997700929641724,
+    "logits_shape": [
+      4,
+      2
+    ],
+    "seconds": 89.6
+  },
+  "jinaai/jina-embeddings-v5-text-nano-classification": {
+    "model": "jinaai/jina-embeddings-v5-text-nano-classification",
+    "load_method": "fallback AutoModel + late-pooling head | AutoModelForSequenceClassification failed: ValueError: Unrecognized configuration class <class 'transformers_modules.jinaai.jina_hyphen_embeddings_hyphen_v5_hyphen_text_hyphen_nano_hyphen_classification.a0129e9b8ea4c54f3dfd250793380d8d69058da3.configuration_eurobert.EuroBertConfig'> for this kind of AutoModel: AutoModelForSequenceClassification.\nModel type should be one of AlbertConfig, ArceeConfig, BartConfig, BertConfig, BigBirdConfig, BigBirdPegasusConfig, BioGptConfig, BloomConfig, CamembertConfig, CanineConfig, LlamaConfig, ConvBertConfig, CTRLConfig, Data2VecTextConfig, DebertaConfig, DebertaV2Config, DeepseekV2Config, DeepseekV3Config, DiffLlamaConfig, DistilBertConfig, DogeConfig, ElectraConfig, ErnieConfig, ErnieMConfig, EsmConfig, Exaone4Config, FalconConfig, FlaubertConfig, FNetConfig, FunnelConfig, GemmaConfig, Gemma2Config, Gemma3Config, Gemma3TextConfig, GlmConfig, Glm4Config, GPT2Config, GPT2Config, GPTBigCodeConfig, GPTNeoConfig, GPTNeoXConfig, GptOssConfig, GPTJConfig, HeliumConfig, HunYuanDenseV1Config, HunYuanMoEV1Config, IBertConfig, JambaConfig, JetMoeConfig, LayoutLMConfig, LayoutLMv2Config, LayoutLMv3Config, LEDConfig, LiltConfig, LlamaConfig, LongformerConfig, LukeConfig, MarkupLMConfig, MBartConfig, MegaConfig, MegatronBertConfig, MiniMaxConfig, MinistralConfig, MistralConfig, MixtralConfig, MobileBertConfig, ModernBertConfig, ModernBertDecoderConfig, MPNetConfig, MptConfig, MraConfig, MT5Config, MvpConfig, NemotronConfig, NezhaConfig, NystromformerConfig, OpenLlamaConfig, OpenAIGPTConfig, OPTConfig, PerceiverConfig, PersimmonConfig, PhiConfig, Phi3Config, PhimoeConfig, PLBartConfig, QDQBertConfig, Qwen2Config, Qwen2MoeConfig, Qwen3Config, Qwen3MoeConfig, Qwen3NextConfig, ReformerConfig, RemBertConfig, RobertaConfig, RobertaPreLayerNormConfig, RoCBertConfig, RoFormerConfig, SeedOssConfig, SmolLM3Config, SqueezeBertConfig, StableLmConfig, Starcoder2Config, T5Config, T5GemmaConfig, TapasConfig, TransfoXLConfig, UMT5Config, XLMConfig, XLMRobertaConfig, XLMRobertaXLConfig, XLNetConfig, XmodConfig, YosoConfig, ZambaConfig, Zamba2Config, EuroBertConfig.",
+    "model_class": "LatePoolingHead",
+    "status": "ok",
+    "first_batch_loss": 0.5659669041633606,
+    "logits_shape": [
+      4,
+      2
+    ],
+    "seconds": 34.3
+  },
+  "chkla/parlbert-german-v2": {
+    "model": "chkla/parlbert-german-v2",
+    "load_method": "AutoModelForSequenceClassification(trust_remote_code=True)",
+    "model_class": "BertForSequenceClassification",
+    "status": "ok",
+    "first_batch_loss": 0.6642299294471741,
+    "logits_shape": [
+      4,
+      2
+    ],
+    "seconds": 35.5
+  }
+}

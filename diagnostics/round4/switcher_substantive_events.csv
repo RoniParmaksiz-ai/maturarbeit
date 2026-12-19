@@ -1,0 +1,14 @@
+speaker,name,from_party,to_party,from_group,to_group,switch_date,date_source,last_old_speech,first_new_speech,same_day_ambiguous,independent_speeches_between,speeches_before,speeches_after
+74,Christoph Eymann,LPS,LDP,LPS,LDP,2019-12-02,membership joining,2019-09-18,2019-12-10,false,0,22,28
+214,Luzi Stamm,FDP,SVP,FDP,SVP,2001-03-13,membership joining,2001-03-05,2001-03-13,false,0,10,347
+273,Brigitta M. Gadient,SVP,BDP,SVP,BDP,2008-11-01,membership joining,2008-05-26,2008-12-01,false,2,87,115
+472,Ursula Haller,SVP,BDP,SVP,BDP,2008-11-01,membership joining,2008-06-11,2009-03-04,false,6,41,126
+473,Hansjörg Hassler,SVP,BDP,SVP,BDP,2008-11-01,membership joining,2007-12-04,2008-12-08,false,1,64,176
+1138,Martin Bäumle,GPS,GLiZ,GPS,GLP,2004-08-20,membership joining,2004-03-18,2004-10-06,false,0,2,460
+1345,Thomas Müller,CVP,SVP,CVP,SVP,2011-02-10,membership joining,2010-12-02,2011-06-15,false,0,70,105
+3886,Hans Grunder,SVP,BDP,SVP,BDP,2008-11-01,membership joining,2008-05-27,2008-12-08,false,2,2,212
+3918,Werner Luginbühl,SVP,BDP,SVP,BDP,2008-11-01,membership joining,2008-06-12,2008-12-02,false,6,7,411
+4008,Martin Landolt,BDP,M-E,BDP,CVP,2021-02-02,membership joining,2020-09-21,2021-03-01,false,0,195,36
+4094,Lorenz Hess,BDP,M-E,BDP,CVP,2021-02-02,membership joining,2020-12-14,2021-03-03,false,0,202,60
+4146,Heinz Siegenthaler,BDP,M-E,BDP,CVP,2021-02-02,membership joining,2020-12-17,2021-03-10,false,0,77,44
+4227,Daniel Frei,SP,glp,SP,GLP,2019-05-29,membership joining,2019-03-22,2019-09-11,false,0,1,1

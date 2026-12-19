@@ -1,0 +1,101 @@
+class,rank,feature,coef,tag
+right,1,frau,10.769782503216554,form of address/role
+right,2,entsprechend,8.712451959779871,substantive policy vocabulary
+right,3,herr bundesrat,8.378275731584054,form of address/role
+right,4,bürger,8.08760704332768,substantive policy vocabulary
+right,5,zu unterstützen,7.976117698500622,substantive policy vocabulary
+right,6,hier,7.711700035544111,substantive policy vocabulary
+right,7,zu,7.44439143646148,substantive policy vocabulary
+right,8,land,7.25894172064308,substantive policy vocabulary
+right,9,ich,7.25758438765475,substantive policy vocabulary
+right,10,fetz,7.064270330182692,person name
+right,11,nicht sein,7.044709067588223,substantive policy vocabulary
+right,12,geschätzte kollegin,6.996357462305395,form of address/role
+right,13,letztendlich,6.922067924967098,substantive policy vocabulary
+right,14,unserem land,6.672351850929581,substantive policy vocabulary
+right,15,nicht in,6.371842192815116,substantive policy vocabulary
+right,16,man,6.338646353223576,substantive policy vocabulary
+right,17,rau ,6.299371763439702,form of address/role
+right,18,aber auch,6.262308687992097,substantive policy vocabulary
+right,19,doch nicht,6.211688403125542,substantive policy vocabulary
+right,20,frau ,6.209748412970443,form of address/role
+right,21,auffassung,6.206079783354459,substantive policy vocabulary
+right,22,volk,6.150602753666815,substantive policy vocabulary
+right,23,entwicklungshilfe,6.124828513769961,substantive policy vocabulary
+right,24,bag,6.007048942809584,substantive policy vocabulary
+right,25,kommissionen,5.955734649933911,substantive policy vocabulary
+right,26,linke,5.954604311060188,party/group name or abbreviation
+right,27,schauen sie,5.877967132171456,form of address/role
+right,28,ist doch,5.867343556608359,substantive policy vocabulary
+right,29,die eu,5.739968586486076,substantive policy vocabulary
+right,30,lk ,5.736157803970953,substantive policy vocabulary
+right,31,inke,5.726504295837366,party/group name or abbreviation
+right,32,ich danke,5.7060883732889085,substantive policy vocabulary
+right,33,volk ,5.626880394030227,party/group name or abbreviation
+right,34,olk ,5.626880394030227,party/group name or abbreviation
+right,35,mit dass,5.582852383838611,substantive policy vocabulary
+right,36,sie die,5.497404527941821,substantive policy vocabulary
+right,37,meines,5.4026898484662125,substantive policy vocabulary
+right,38,rechsteiner,5.402545251290608,person name
+right,39,usw,5.389387408728133,substantive policy vocabulary
+right,40,geschätzte,5.360697728935034,form of address/role
+right,41,linken,5.2426148009650575,party/group name or abbreviation
+right,42,teilt mit,5.208819400091164,substantive policy vocabulary
+right,43,auffassung dass,5.196982512673211,substantive policy vocabulary
+right,44,der nationalrat,5.1883278498177035,substantive policy vocabulary
+right,45,namens der,5.167757351235138,substantive policy vocabulary
+right,46,send,5.137385766596708,substantive policy vocabulary
+right,47,geschaffen,5.118468075998884,substantive policy vocabulary
+right,48,vischer,5.118350555129911,person name
+right,49,link,5.114762944797992,party/group name or abbreviation
+right,50,somit,5.104687944155828,substantive policy vocabulary
+left,1,innen,-15.571292170249329,substantive policy vocabulary
+left,2,dementsprechend,-11.58005491901327,substantive policy vocabulary
+left,3,rinne,-10.347280512229306,substantive policy vocabulary
+left,4,rinn,-10.25826345505311,substantive policy vocabulary
+left,5,inne,-9.785929276991682,substantive policy vocabulary
+left,6,erinn,-9.74699699433018,substantive policy vocabulary
+left,7,erin,-9.576575330963976,substantive policy vocabulary
+left,8,dass,-9.122375658185113,substantive policy vocabulary
+left,9,die,-8.875497403934968,substantive policy vocabulary
+left,10,tinne,-8.118620161508035,substantive policy vocabulary
+left,11,tinn,-8.095691325026516,substantive policy vocabulary
+left,12,gewissermassen,-7.498496205192509,substantive policy vocabulary
+left,13,noch einmal,-7.337922512618557,substantive policy vocabulary
+left,14,menschen,-7.219514470115654,substantive policy vocabulary
+left,15,vielen dank,-7.054929463151032,substantive policy vocabulary
+left,16,nnen ,-7.041977532968337,substantive policy vocabulary
+left,17,rin,-6.888849346148257,substantive policy vocabulary
+left,18,sie bestätigen,-6.847114045393535,substantive policy vocabulary
+left,19,inn,-6.650275032790897,party/group name or abbreviation
+left,20,wir wollen,-6.533686364124806,substantive policy vocabulary
+left,21,frage frau,-6.43988042442922,form of address/role
+left,22,frauen,-6.42426199303217,substantive policy vocabulary
+left,23,stamm,-6.418273802645896,person name
+left,24,sagen,-6.370873473735565,substantive policy vocabulary
+left,25,demen,-6.255517807678498,substantive policy vocabulary
+left,26, deme,-6.232331410607627,substantive policy vocabulary
+left,27,nerin,-6.22733859120653,substantive policy vocabulary
+left,28,bloss,-6.174976731760426,substantive policy vocabulary
+left,29,dass es,-6.131875164031439,substantive policy vocabulary
+left,30,ubs,-6.120609467805561,substantive policy vocabulary
+left,31,deme,-6.079507361732053,substantive policy vocabulary
+left,32,geschichte,-6.008138763990705,substantive policy vocabulary
+left,33,es,-6.007439588147413,substantive policy vocabulary
+left,34,deswegen,-5.916503611081225,substantive policy vocabulary
+left,35,der,-5.892604002106836,substantive policy vocabulary
+left,36,energien,-5.737096212101012,substantive policy vocabulary
+left,37,nnen,-5.718307223773837,substantive policy vocabulary
+left,38,herr,-5.6777085198166715,form of address/role
+left,39,wir werden,-5.650629625214333,substantive policy vocabulary
+left,40,neri,-5.633949951918397,substantive policy vocabulary
+left,41,in einem,-5.620080704923026,substantive policy vocabulary
+left,42,ntinn,-5.555418178887724,substantive policy vocabulary
+left,43,tin,-5.506121909022981,substantive policy vocabulary
+left,44,deshalb,-5.485006536417395,substantive policy vocabulary
+left,45,eine,-5.450291213169471,substantive policy vocabulary
+left,46,konsumentinnen,-5.434764072165223,substantive policy vocabulary
+left,47,machen,-5.29707305304605,substantive policy vocabulary
+left,48,diese frage,-5.292174236697314,substantive policy vocabulary
+left,49,prozent der,-5.283742198956853,substantive policy vocabulary
+left,50,sie deshalb,-5.248004975242498,substantive policy vocabulary

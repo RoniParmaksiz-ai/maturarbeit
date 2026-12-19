@@ -1,0 +1,11 @@
+{
+  "spec": "n3",
+  "binary_rows": 27739,
+  "middle_rows": 51363,
+  "switcher_rows": 24530,
+  "excluded_middle_rows": 1456,
+  "middle_speaker_overlap_trainval": 0,
+  "switcher_speakers_overlapping_trainval": 12,
+  "switcher_warning": "Switcher export overlaps model training speakers; single-model fine-tuned scores are NOT out-of-sample. Use speaker cross-fitting.",
+  "notebook_warning": "Notebook logic and narrative are unchanged from round 3; use the round 4 benchmark and separate run directory."
+}

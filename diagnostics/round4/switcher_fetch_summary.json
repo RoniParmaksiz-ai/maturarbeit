@@ -1,0 +1,11 @@
+{
+  "candidate_speakers": 93,
+  "complete_speakers": 93,
+  "unfetched": [],
+  "errors": {},
+  "mapped_cleaned_speeches": 26306,
+  "complete_for_candidates": true,
+  "unresolved_local_speeches": 8372,
+  "unresolved_speeches_with_party": 0,
+  "coverage_caveat": "Unresolved transcript speakers cannot be assigned, even if a speaker has a switch elsewhere."
+}

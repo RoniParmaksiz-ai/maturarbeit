@@ -1,0 +1,3 @@
+transition,paired_speakers,before_mean,after_mean,after_minus_before,ci_low,ci_high,method
+BDP->CVP,3,-0.11904834801489055,-0.6620221141546393,-0.5429737661397488,-1.4793032508665387,-0.040111379474291,"paired speaker bootstrap, equal speaker weights; years -4:-1 vs +1:+4"
+SVP->BDP,3,0.17554140512914707,-0.2372717917915934,-0.4128131969207405,-0.7977548782829803,0.10800728974241086,"paired speaker bootstrap, equal speaker weights; years -4:-1 vs +1:+4"

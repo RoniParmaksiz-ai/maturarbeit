@@ -1,0 +1,27 @@
+candidates=93, already fetched=0, pending this run=93
+1/93 person=74: 270 transcript IDs
+2/93 person=214: 1815 transcript IDs
+3/93 person=241: 1595 transcript IDs
+4/93 person=273: 1035 transcript IDs
+5/93 person=316: 10235 transcript IDs
+6/93 person=345: 1815 transcript IDs
+7/93 person=359: 2630 transcript IDs
+8/93 person=361: 1925 transcript IDs
+9/93 person=409: 3650 transcript IDs
+10/93 person=471: 4195 transcript IDs
+11/93 person=472: 875 transcript IDs
+12/93 person=473: 1205 transcript IDs
+13/93 person=505: 1145 transcript IDs
+14/93 person=801: 1840 transcript IDs
+15/93 person=1071: 3405 transcript IDs
+16/93 person=1103: 1685 transcript IDs
+17/93 person=1106: 10715 transcript IDs
+18/93 person=1109: 1705 transcript IDs
+19/93 person=1113: 700 transcript IDs
+20/93 person=1117: 6035 transcript IDs
+21/93 person=1118: 365 transcript IDs
+22/93 person=1122: 5075 transcript IDs
+23/93 person=1126: 1525 transcript IDs
+ERROR person=1137: IndexError('list index out of range')
+25/93 person=1138: 2715 transcript IDs
+26/93 person=1139: 7720 transcript IDs

@@ -1,0 +1,14 @@
+{
+  "period": "1999-2003",
+  "spec": "n3",
+  "model": "word12",
+  "C": 100,
+  "n_speeches": 2609,
+  "n_speakers": 100,
+  "crossfit_macro_f1": 0.6347571878970402,
+  "ci95": [
+    0.5926194661103433,
+    0.6666616569564789
+  ],
+  "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+}

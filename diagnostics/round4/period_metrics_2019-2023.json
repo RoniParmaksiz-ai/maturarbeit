@@ -1,0 +1,14 @@
+{
+  "period": "2019-2023",
+  "spec": "n3",
+  "model": "word12",
+  "C": 100,
+  "n_speeches": 4915,
+  "n_speakers": 151,
+  "crossfit_macro_f1": 0.6546233932947669,
+  "ci95": [
+    0.6192899894696936,
+    0.6848843101965544
+  ],
+  "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+}

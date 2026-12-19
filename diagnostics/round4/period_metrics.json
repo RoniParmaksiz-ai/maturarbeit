@@ -1,0 +1,100 @@
+[
+  {
+    "period": "1999-2003",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 2609,
+    "n_speakers": 100,
+    "crossfit_macro_f1": 0.6347571878970402,
+    "ci95": [
+      0.5926194661103433,
+      0.6666616569564789
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  },
+  {
+    "period": "2003-2007",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 4319,
+    "n_speakers": 126,
+    "crossfit_macro_f1": 0.6422534501472057,
+    "ci95": [
+      0.6083201251576155,
+      0.6728674058646786
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  },
+  {
+    "period": "2007-2011",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 4898,
+    "n_speakers": 139,
+    "crossfit_macro_f1": 0.61984477124183,
+    "ci95": [
+      0.5813097379032082,
+      0.6504181559758286
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  },
+  {
+    "period": "2011-2015",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 4722,
+    "n_speakers": 142,
+    "crossfit_macro_f1": 0.6579803536516111,
+    "ci95": [
+      0.628549886090962,
+      0.681586870622785
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  },
+  {
+    "period": "2015-2019",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 4910,
+    "n_speakers": 138,
+    "crossfit_macro_f1": 0.6425344542703904,
+    "ci95": [
+      0.614736843018453,
+      0.6672860441471761
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  },
+  {
+    "period": "2019-2023",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 4915,
+    "n_speakers": 151,
+    "crossfit_macro_f1": 0.6546233932947669,
+    "ci95": [
+      0.6192899894696936,
+      0.6848843101965544
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  },
+  {
+    "period": "2023-2027",
+    "spec": "n3",
+    "model": "word12",
+    "C": 100,
+    "n_speeches": 1366,
+    "n_speakers": 111,
+    "crossfit_macro_f1": 0.6024835630953158,
+    "ci95": [
+      0.5622937674564429,
+      0.6355274585822036
+    ],
+    "caveat": "C/model were selected on pooled validation, including some cross-fitted speakers."
+  }
+]

@@ -1,0 +1,101 @@
+class,feature,coef_toward_class,char,tag
+left,dementsprechend,17.94900978506538,false,substantive policy vocabulary
+left,deshalb,15.590501264199052,false,substantive policy vocabulary
+left,gewissermassen,14.426719455877206,false,substantive policy vocabulary
+left,menschen,13.199699218029558,false,substantive policy vocabulary
+left,deswegen,12.401027833614705,false,substantive policy vocabulary
+left,sagen,11.525499223104935,false,substantive policy vocabulary
+left,minderheitsantrag,10.533237738178807,false,substantive policy vocabulary
+left,geschichte,10.151481054638051,false,substantive policy vocabulary
+left,machen,10.018668623340893,false,substantive policy vocabulary
+left,bloss,9.982830264018709,false,substantive policy vocabulary
+left,nämlich,9.603608103541884,false,substantive policy vocabulary
+left,zwar,9.541600780946638,false,substantive policy vocabulary
+left,noch einmal,9.489001361946032,false,substantive policy vocabulary
+left,bürger und,9.412736828958588,false,substantive policy vocabulary
+left,sondern,9.400081899905334,false,substantive policy vocabulary
+left,sie deshalb,9.087308947743445,false,substantive policy vocabulary
+left,erinnern,8.736077662166986,false,substantive policy vocabulary
+left,die,8.73186939657626,false,substantive policy vocabulary
+left,zentral,8.726740435307471,false,substantive policy vocabulary
+left,vorhin,8.71087865165952,false,substantive policy vocabulary
+left,besonders,8.571540521626478,false,substantive policy vocabulary
+left,wichtig,8.43062329314816,false,substantive policy vocabulary
+left,personal,8.148344128025544,false,substantive policy vocabulary
+left,wir werden,8.133385223962932,false,substantive policy vocabulary
+left,ökologischen,8.122035881385568,false,substantive policy vocabulary
+left,ständerat,8.114506433604266,false,substantive policy vocabulary
+left,kinder,8.08571287217533,false,substantive policy vocabulary
+left,dass,7.975978871544018,false,substantive policy vocabulary
+left,frauen,7.900535325385352,false,substantive policy vocabulary
+left,bedeutet,7.878268067228465,false,substantive policy vocabulary
+left,klar,7.8174460948872335,false,substantive policy vocabulary
+left,doch doch,7.8074647520352505,false,substantive policy vocabulary
+left,argument,7.732977622402064,false,substantive policy vocabulary
+left,ressourcen,7.629410779599383,false,substantive policy vocabulary
+left,ein bisschen,7.583634361815636,false,substantive policy vocabulary
+left,genau,7.578666689476909,false,substantive policy vocabulary
+left,zum,7.556819459493513,false,substantive policy vocabulary
+left,abbau,7.4896718629747,false,substantive policy vocabulary
+left,sie bestätigen,7.456605454884283,false,substantive policy vocabulary
+left,bürgerlichen,7.437474725881386,false,substantive policy vocabulary
+left,debatte,7.426314891131096,false,substantive policy vocabulary
+left,weil,7.326581466888138,false,substantive policy vocabulary
+left,bisschen,7.312199218302205,false,substantive policy vocabulary
+left,vielen dank,7.279665689896351,false,substantive policy vocabulary
+left,diesen zusammenhang,7.254545739513983,false,substantive policy vocabulary
+left,wieso,7.252145244892031,false,substantive policy vocabulary
+left,energien,7.212780728781402,false,substantive policy vocabulary
+left,eine,7.207621602730033,false,substantive policy vocabulary
+left,diskutieren,7.186960288706072,false,substantive policy vocabulary
+left,finde,7.170320620458475,false,substantive policy vocabulary
+right,auffassung,13.906478591020297,false,substantive policy vocabulary
+right,abzulehnen,13.171879620365727,false,substantive policy vocabulary
+right,letztendlich,12.422409434608166,false,substantive policy vocabulary
+right,usw,12.256820338197404,false,substantive policy vocabulary
+right,volk,11.481748902041412,false,substantive policy vocabulary
+right,entsprechend,11.216527425770476,false,substantive policy vocabulary
+right,man,11.070240520649008,false,substantive policy vocabulary
+right,somit,11.062825012651121,false,substantive policy vocabulary
+right,hier,10.629643449074624,false,substantive policy vocabulary
+right,linken,10.43786552254506,false,party/group name or abbreviation
+right,letztlich,10.398971795588476,false,substantive policy vocabulary
+right,natürlich,10.044294748768776,false,substantive policy vocabulary
+right,auffassung dass,9.44292510613019,false,substantive policy vocabulary
+right,asylbewerber,8.929966288840284,false,substantive policy vocabulary
+right,schweizervolk,8.754069005404544,false,substantive policy vocabulary
+right,entwicklungshilfe,8.739397261956318,false,substantive policy vocabulary
+right,der auffassung,8.681077553518728,false,substantive policy vocabulary
+right,ist doch,8.56262882740048,false,substantive policy vocabulary
+right,land,8.554150978385804,false,substantive policy vocabulary
+right,schauen sie,8.413369155014552,false,form of address/role
+right,ebenfalls,8.380683314113103,false,substantive policy vocabulary
+right,ich danke,8.320456138064431,false,substantive policy vocabulary
+right,gleichen,8.218654626755308,false,substantive policy vocabulary
+right,nicht sein,8.215272177923397,false,substantive policy vocabulary
+right,berücksichtigt,8.212682909869082,false,substantive policy vocabulary
+right,unserem land,8.148763196720255,false,substantive policy vocabulary
+right,initianten,8.043921957145686,false,substantive policy vocabulary
+right,neuen,8.021514829729584,false,substantive policy vocabulary
+right,linke,8.019175193046893,false,party/group name or abbreviation
+right,ansonsten,7.99218792516981,false,substantive policy vocabulary
+right,vergangenen,7.991173159129658,false,substantive policy vocabulary
+right,meines,7.969892405021937,false,substantive policy vocabulary
+right,darum,7.8540907056501394,false,substantive policy vocabulary
+right,doch nicht,7.721409551562346,false,substantive policy vocabulary
+right,vollumfänglich,7.668418270232974,false,substantive policy vocabulary
+right,zu unterstützen,7.62580351046888,false,substantive policy vocabulary
+right,lediglich,7.607059903358148,false,substantive policy vocabulary
+right,rahmenabkommen,7.591250015542752,false,substantive policy vocabulary
+right,bag,7.582507759422467,false,substantive policy vocabulary
+right,kollege,7.563186620357933,false,form of address/role
+right,zuwanderung,7.517092827892829,false,substantive policy vocabulary
+right,dem volk,7.491372384699502,false,substantive policy vocabulary
+right,die ausgaben,7.490640733217035,false,substantive policy vocabulary
+right,wesentlich,7.434817972632209,false,substantive policy vocabulary
+right,unternehmer,7.370030145574779,false,substantive policy vocabulary
+right,auflagen,7.3647329103450225,false,substantive policy vocabulary
+right,der praxis,7.349326300554003,false,substantive policy vocabulary
+right,die linke,7.3389113853687284,false,party/group name or abbreviation
+right,mit dass,7.29446921955699,false,substantive policy vocabulary
+right,namens der,7.206147357745645,false,substantive policy vocabulary

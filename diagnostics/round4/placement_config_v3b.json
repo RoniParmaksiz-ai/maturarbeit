@@ -1,0 +1,8 @@
+{
+  "spec": "v3b",
+  "model": "wordchar",
+  "C": 30,
+  "val_macro_f1": 0.7097348114755413,
+  "folds": 5,
+  "selection_caveat": "C and model selected using original validation labels, including some cross-fit speakers."
+}

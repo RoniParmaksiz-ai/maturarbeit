@@ -1,0 +1,8 @@
+{
+  "spec": "n2",
+  "model": "word12",
+  "C": 100,
+  "val_macro_f1": 0.707554924443436,
+  "folds": 5,
+  "selection_caveat": "C and model selected using original validation labels, including some cross-fit speakers."
+}

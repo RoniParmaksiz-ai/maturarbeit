@@ -1,0 +1,11 @@
+{
+  "local_transcripts": 166372,
+  "resolved": 158000,
+  "unresolved": 8372,
+  "api_records": 202538,
+  "api_id_min": 1544,
+  "api_id_max": 369136,
+  "cached_historical_fallback": 0,
+  "conflicts": 0,
+  "caveat": "Current OData metadata may differ from the local transcript snapshot; unresolved speakers cannot be searched for switches."
+}

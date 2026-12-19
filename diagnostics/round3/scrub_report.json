@@ -1,0 +1,126 @@
+{
+  "unit_tests_passed": 45,
+  "full_names_in_lexicon": 34,
+  "n_surnames_B": 629,
+  "matches_per_pattern_A": {
+    "compound_abbr_fraktion": 6781,
+    "phrase_fraktion_der_abbr": 24,
+    "phrase_gruene_fraktion": 1249,
+    "phrase_adj_fraktion": 78,
+    "phrase_die_gruenen": 1161,
+    "full_name": 34,
+    "noun_stem": 397,
+    "abbreviation": 5650,
+    "gruene_noun": 1175
+  },
+  "surname_matches_B": 43515,
+  "texts_changed_A": {
+    "right": 3032,
+    "left": 4424
+  },
+  "texts_changed_B_vs_A": {
+    "right": 8166,
+    "left": 8910
+  },
+  "kept_terms_freq_by_label": {
+    "Linke": {
+      "left": 31,
+      "right": 97
+    },
+    "Rechte": {
+      "left": 555,
+      "right": 326
+    },
+    "bürgerlich": {
+      "left": 12,
+      "right": 7
+    }
+  },
+  "common_word_surnames_flagged": [
+    "Brand",
+    "Fehr",
+    "Fischer",
+    "Frey",
+    "Fuchs",
+    "Gross",
+    "Hess",
+    "Huber",
+    "Keller",
+    "Lang",
+    "Meier",
+    "Müller",
+    "Ritter",
+    "Schmidt",
+    "Schneider",
+    "Stamm",
+    "Studer",
+    "Walter",
+    "Weber"
+  ],
+  "top30_remaining_capitalized_tokens_A": {
+    "left": [
+      "Sie:36769",
+      "Die:29036",
+      "Ich:23194",
+      "Das:21260",
+      "Wir:16362",
+      "Bundesrat:12249",
+      "Schweiz:11401",
+      "Der:10297",
+      "Kommission:9566",
+      "Minderheit:8130",
+      "Franken:7632",
+      "Initiative:7555",
+      "Artikel:7327",
+      "Ihnen:7244",
+      "Wenn:7216",
+      "Antrag:7164",
+      "Herr:6408",
+      "Mehrheit:6223",
+      "Frage:6134",
+      "Prozent:5569",
+      "Vorlage:5065",
+      "Motion:4711",
+      "Aber:4686",
+      "Diese:4643",
+      "Millionen:4437",
+      "Jahren:4356",
+      "Gesetz:3987",
+      "Kantone:3802",
+      "Jahr:3703",
+      "Menschen:3605"
+    ],
+    "right": [
+      "Sie:34936",
+      "Die:23543",
+      "Ich:22760",
+      "Das:16808",
+      "Wir:12823",
+      "Bundesrat:11913",
+      "Der:9222",
+      "Schweiz:8741",
+      "Franken:8571",
+      "Kommission:7998",
+      "Artikel:7463",
+      "Ihnen:7090",
+      "Wenn:7063",
+      "Antrag:5934",
+      "Minderheit:5930",
+      "Prozent:5571",
+      "Herr:5397",
+      "Frage:5349",
+      "Initiative:5201",
+      "Aber:5169",
+      "Millionen:5056",
+      "Mehrheit:4495",
+      "Motion:4443",
+      "Vorlage:4098",
+      "Jahren:4086",
+      "Diese:3934",
+      "Absatz:3888",
+      "Frau:3865",
+      "Kantone:3830",
+      "Jahr:3441"
+    ]
+  }
+}

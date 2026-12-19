@@ -1,0 +1,180 @@
+{
+  "unit_tests_passed": 95,
+  "vocab_size": 41856,
+  "texts_changed_vs_v3b": {
+    "n1": {
+      "left": 5516,
+      "right": 4036
+    },
+    "n2": {
+      "left": 6189,
+      "right": 6538
+    },
+    "n3": {
+      "left": 9089,
+      "right": 7984
+    }
+  },
+  "n1_replacements_per_label": {
+    "left": 10937,
+    "right": 6232
+  },
+  "n2_deletions_per_label": {
+    "left": 9969,
+    "right": 10015
+  },
+  "top30_n1_mappings": [
+    {
+      "original": "Bundesrätin",
+      "replacement": "Bundesrat",
+      "count": 2107
+    },
+    {
+      "original": "Kollegin",
+      "replacement": "Kollege",
+      "count": 1400
+    },
+    {
+      "original": "Bürgerinnen und Bürger",
+      "replacement": "Bürger",
+      "count": 555
+    },
+    {
+      "original": "Konsumentinnen und Konsumenten",
+      "replacement": "Konsumenten",
+      "count": 496
+    },
+    {
+      "original": "Präsidentin",
+      "replacement": "Präsident",
+      "count": 473
+    },
+    {
+      "original": "Kolleginnen und Kollegen",
+      "replacement": "Kollegen",
+      "count": 445
+    },
+    {
+      "original": "Schweizerinnen",
+      "replacement": "Schweizer",
+      "count": 396
+    },
+    {
+      "original": "Bundespräsidentin",
+      "replacement": "Bundespräsident",
+      "count": 369
+    },
+    {
+      "original": "Patientinnen und Patienten",
+      "replacement": "Patienten",
+      "count": 336
+    },
+    {
+      "original": "Arbeitnehmerinnen und Arbeitnehmer",
+      "replacement": "Arbeitnehmer",
+      "count": 253
+    },
+    {
+      "original": "Bürgerinnen",
+      "replacement": "Bürger",
+      "count": 236
+    },
+    {
+      "original": "Kommissionssprecherin",
+      "replacement": "Kommissionssprecher",
+      "count": 178
+    },
+    {
+      "original": "Rentnerinnen und Rentner",
+      "replacement": "Rentner",
+      "count": 175
+    },
+    {
+      "original": "Ausländerinnen und Ausländer",
+      "replacement": "Ausländer",
+      "count": 146
+    },
+    {
+      "original": "Richterinnen und Richter",
+      "replacement": "Richter",
+      "count": 141
+    },
+    {
+      "original": "Nationalrätin",
+      "replacement": "Nationalrat",
+      "count": 139
+    },
+    {
+      "original": "Vorrednerin",
+      "replacement": "Vorredner",
+      "count": 139
+    },
+    {
+      "original": "Mitarbeiterinnen und Mitarbeiter",
+      "replacement": "Mitarbeiter",
+      "count": 130
+    },
+    {
+      "original": "Mieterinnen und Mieter",
+      "replacement": "Mieter",
+      "count": 113
+    },
+    {
+      "original": "Vertreterin",
+      "replacement": "Vertreter",
+      "count": 112
+    },
+    {
+      "original": "Initiantinnen und Initianten",
+      "replacement": "Initianten",
+      "count": 111
+    },
+    {
+      "original": "Parlamentarierinnen und Parlamentarier",
+      "replacement": "Parlamentarier",
+      "count": 104
+    },
+    {
+      "original": "Arbeitnehmerinnen",
+      "replacement": "Arbeitnehmer",
+      "count": 102
+    },
+    {
+      "original": "Ausländerinnen",
+      "replacement": "Ausländer",
+      "count": 99
+    },
+    {
+      "original": "Ärztinnen und Ärzte",
+      "replacement": "Ärzte",
+      "count": 97
+    },
+    {
+      "original": "Stimmbürgerinnen und Stimmbürger",
+      "replacement": "Stimmbürger",
+      "count": 96
+    },
+    {
+      "original": "Kundinnen und Kunden",
+      "replacement": "Kunden",
+      "count": 96
+    },
+    {
+      "original": "Bundeskanzlerin",
+      "replacement": "Bundeskanzler",
+      "count": 88
+    },
+    {
+      "original": "Patientinnen",
+      "replacement": "Patienten",
+      "count": 87
+    },
+    {
+      "original": "Steuerzahlerinnen und Steuerzahler",
+      "replacement": "Steuerzahler",
+      "count": 86
+    }
+  ],
+  "n2_phrase_deletions": 6960,
+  "n2_token_deletions": 13024
+}
